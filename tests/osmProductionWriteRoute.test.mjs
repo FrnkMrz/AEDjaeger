@@ -59,7 +59,8 @@ function createDatabase() {
 /**
  * Legt eine angemeldete Sitzung an. `at` ist der Zeitpunkt der Anmeldung: Die Routentests geben ihre feste Uhr
  * (`now`) mit, Tests über `worker.fetch` brauchen die echte Uhr, weil der Worker dort `Date.now()` nutzt und eine
- * Sitzung nach 12 Stunden abläuft. Mit dem festen Datum wurde der Test sonst ab dem nächsten Tag rot.
+ * Sitzung abläuft (damals nach 12 Stunden, seit dem 28.11.2026 nach 90 Tagen ohne Nutzung). Mit dem festen Datum
+ * wurde der Test sonst irgendwann rot.
  */
 async function signedIn(environment = "production", at = now) {
   const database = createDatabase();

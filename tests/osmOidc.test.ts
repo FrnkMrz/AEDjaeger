@@ -3,6 +3,7 @@ import {
   exchangeOSMProductionCodeForAccess,
   exchangeOSMDevelopmentCodeForAccess,
   OSMOAuthDiagnosticError,
+  OSM_TOKEN_FALLBACK_LIFETIME_MS,
 } from "../server/auth/osmOidc";
 
 const clientId = "aedjaeger-client";
@@ -121,7 +122,11 @@ describe("OSM OpenID Connect verification", () => {
         now,
         fetcher,
       }),
-    ).resolves.toEqual({ subject: "987654321", accessToken: "A".repeat(60), expiresAt: now + 12 * 60 * 60 * 1_000 });
+    ).resolves.toEqual({
+      subject: "987654321",
+      accessToken: "A".repeat(60),
+      expiresAt: now + OSM_TOKEN_FALLBACK_LIFETIME_MS,
+    });
   });
 
   it.each([

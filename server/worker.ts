@@ -15,7 +15,13 @@ import { getOSMProviderEndpoints, type OSMEnvironment } from "./auth/osmProvider
 import { fetchWithoutRedirects } from "./http/fetchWithoutRedirects";
 import type { D1Database } from "./storage/d1";
 import { consumeOSMOAuthTransaction, storeOSMOAuthTransaction } from "./storage/osmOAuthTransactions";
-import { deleteOSMSession, findOSMSession, rotateOSMSession, OSM_SESSION_LIFETIME_MS } from "./storage/osmSessions";
+import {
+  deleteOSMSession,
+  findOSMSession,
+  OSM_SESSION_LIFETIME_MS,
+  renewOSMSession,
+  rotateOSMSession,
+} from "./storage/osmSessions";
 import { findOSMOAuthToken, storeOSMOAuthToken } from "./storage/osmOAuthTokens";
 import { hashOSMDevelopmentWriteOwner } from "./storage/osmDevelopmentWriteOperations";
 import { handleStaticCandidateSearch } from "./osm/staticCandidateSearchRoute";
@@ -242,8 +248,16 @@ async function finishOSMLogin(
     if (exchanged.identity.accessToken && exchanged.identity.expiresAt) {
       stage = "store_osm_token";
       try {
-        const tokenExpiry = Math.min(exchanged.identity.expiresAt, now + OSM_SESSION_LIFETIME_MS);
-        await storeOSMOAuthToken(environment.DB, sessionToken, exchanged.identity.accessToken, tokenExpiry, now, key);
+        // Der Schlüssel gilt so lange, wie OpenStreetMap ihn gelten lässt (ohne Angabe: siehe
+        // OSM_TOKEN_FALLBACK_LIFETIME_MS). Gebunden bleibt er an die Sitzung: Abmelden oder Ablauf löscht ihn mit.
+        await storeOSMOAuthToken(
+          environment.DB,
+          sessionToken,
+          exchanged.identity.accessToken,
+          exchanged.identity.expiresAt,
+          now,
+          key,
+        );
       } catch (error) {
         await deleteOSMSession(environment.DB, sessionToken, environment.OSM_OAUTH_ENCRYPTION_KEY);
         throw error;
@@ -269,7 +283,7 @@ async function finishOSMLogin(
       buildCookie(
         cookieName(SESSION_COOKIE, LEGACY_SESSION_COOKIE, callbackUrl.protocol === "https:"),
         sessionToken,
-        12 * 60 * 60,
+        OSM_SESSION_LIFETIME_MS / 1_000,
         callbackUrl.protocol === "https:",
       ),
     );
@@ -308,7 +322,28 @@ async function getSession(request: Request, environment: WorkerEnvironment): Pro
       200,
     );
   try {
-    const session = await findOSMSession(environment.DB, token, Date.now());
+    const checkedAt = Date.now();
+    const session = await findOSMSession(environment.DB, token, checkedAt);
+    // Gleitende Anmeldung (28.11.2026): Jede Nutzung der App verlängert die Sitzung auf 90 Tage ab jetzt, höchstens
+    // einmal pro Tag. Das Cookie bekommt dieselbe neue Laufzeit. Scheitert die Verlängerung, bleibt die Person
+    // trotzdem angemeldet; es wird beim nächsten Öffnen erneut versucht.
+    const renewalHeaders: Record<string, string> = {};
+    if (session) {
+      try {
+        const renewedUntil = await renewOSMSession(environment.DB, token, checkedAt);
+        if (renewedUntil !== null) {
+          const secure = new URL(request.url).protocol === "https:";
+          renewalHeaders["Set-Cookie"] = buildCookie(
+            cookieName(SESSION_COOKIE, LEGACY_SESSION_COOKIE, secure),
+            token,
+            Math.floor((renewedUntil - checkedAt) / 1_000),
+            secure,
+          );
+        }
+      } catch {
+        // Bewusst still: Eine fehlgeschlagene Verlängerung darf niemanden abmelden.
+      }
+    }
     // „photoCheckAvailable“ erscheint nur, wenn die Fotoprüfung für dieses Konto aktiv ist.
     // Fehlt das Feld, gilt für die App „aus“ – so ändert sich für alle anderen nichts.
     const photoCheckAvailable = session !== null && isPhotoCheckAvailable(environment, session);
@@ -347,6 +382,7 @@ async function getSession(request: Request, environment: WorkerEnvironment): Pro
         ...(photoCheckAvailable ? { photoCheckAvailable: true } : {}),
       },
       200,
+      renewalHeaders,
     );
   } catch {
     return jsonResponse({ error: "session_unavailable" }, 503);
