@@ -1,11 +1,17 @@
 import { isRecord } from "../http/requestGuards";
-import { OSM_SESSION_LIFETIME_MS } from "../storage/osmSessions";
 import { getOSMProviderEndpoints, type OSMEnvironment } from "./osmProvider";
 import { ExternalRedirectError, fetchWithoutRedirects } from "../http/fetchWithoutRedirects";
 
 const MAX_PROVIDER_RESPONSE_BYTES = 64 * 1024;
 const MAX_ACCESS_TOKEN_LENGTH = 8_192;
 const MAX_CLIENT_SECRET_LENGTH = 1_024;
+/**
+ * OpenStreetMap nennt für seine Zugangsschlüssel kein Ablaufdatum: Sie gelten, bis man der App den Zugriff entzieht.
+ * Für die Datenbank braucht der Schlüssel trotzdem ein Datum. Fünf Jahre sind „praktisch unbegrenzt“; wie lange man
+ * angemeldet bleibt, bestimmen Sitzung (gleitend 90 Tage) und Abmelden. Beim Abmelden oder Ablauf der Sitzung löscht
+ * die Datenbank den Schlüssel mit (ON DELETE CASCADE).
+ */
+export const OSM_TOKEN_FALLBACK_LIFETIME_MS = 5 * 365 * 24 * 60 * 60 * 1_000;
 
 export type OSMIdentityToken = {
   subject: string;
@@ -139,7 +145,7 @@ function acceptWriteAccess(
   const expiresAt =
     typeof expiresIn === "number" && Number.isSafeInteger(expiresIn) && expiresIn > 0
       ? now + expiresIn * 1_000
-      : now + OSM_SESSION_LIFETIME_MS;
+      : now + OSM_TOKEN_FALLBACK_LIFETIME_MS;
   if (!Number.isSafeInteger(expiresAt) || expiresAt <= now) {
     throw new Error("Die OSM-Anmeldung hat eine ungültige Tokenlaufzeit geliefert.");
   }

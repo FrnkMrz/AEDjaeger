@@ -6,7 +6,8 @@
   (neuer Dienst, neue Tabelle, andere Speicherdauer, neue Browser-Speicherung), muss diese Seite mit anpassen.
   Quellen im Code:
    - Browser-Speicher: Schlüssel "aedjaeger-*" in src/ (Sprache, Ton, Standort-Abfrage, offene Speichervorgänge 7 Tage)
-   - Sitzung: server/storage/osmSessions.ts (12 Stunden), Anmeldevorgang server/storage/osmOAuthTransactions.ts (10 Minuten)
+   - Sitzung: server/storage/osmSessions.ts (gleitend 90 Tage ab der letzten Nutzung), OSM-Schlüssel server/storage/osmOAuthTokens.ts
+     (an die Sitzung gebunden, ON DELETE CASCADE), Anmeldevorgang server/storage/osmOAuthTransactions.ts (10 Minuten)
    - Schreibvorgänge: server/storage/osmDevelopmentWriteOperations.ts (echtes OSM 90 Tage, Testserver 7 Tage)
    - Fotoprüfung: server/vision/analyzeRoute.ts, Budget server/storage/analysisBudget.ts (30 Tage)
    - Suchbremse: server/storage/searchCooldown.ts (30 Sekunden)
@@ -109,9 +110,9 @@
           Danach speichert AEDjaeger:
         </p>
         <ul>
-          <li>ein Sitzungs-Cookie (<code>__Host-aedjaeger_osm_session</code>), das für die Anmeldung unbedingt nötig ist, höchstens 12 Stunden;</li>
+          <li>ein Sitzungs-Cookie (<code>__Host-aedjaeger_osm_session</code>), das für die Anmeldung unbedingt nötig ist. Es gilt 90 Tage ab der letzten Nutzung der App; jede Nutzung verlängert es (höchstens einmal am Tag). Nach 90 Tagen ohne Nutzung müssen Sie sich neu anmelden;</li>
           <li>während der Anmeldung für höchstens 10 Minuten ein Cookie (<code>__Host-aedjaeger_osm_auth</code>) mit einem Prüfwert gegen Fälschungen;</li>
-          <li>in der Datenbank des Servers die OSM-Kennung Ihres Kontos und den Zugangsschlüssel von OpenStreetMap, verschlüsselt, bis zum Abmelden oder höchstens 12 Stunden.</li>
+          <li>in der Datenbank des Servers die OSM-Kennung Ihres Kontos und den Zugangsschlüssel von OpenStreetMap, verschlüsselt, solange die Sitzung besteht. Beim Abmelden oder wenn die Sitzung abläuft, wird beides gelöscht. Den Zugriff können Sie außerdem jederzeit in Ihren OpenStreetMap-Kontoeinstellungen bei den autorisierten Anwendungen widerrufen.</li>
         </ul>
         <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO und für die Cookies § 25 Abs. 2 Nr. 2 TDDDG.</p>
 
@@ -230,9 +231,9 @@
           stores:
         </p>
         <ul>
-          <li>a session cookie (<code>__Host-aedjaeger_osm_session</code>), strictly necessary for signing in, for at most 12 hours;</li>
+          <li>a session cookie (<code>__Host-aedjaeger_osm_session</code>), strictly necessary for signing in. It lasts 90 days from your last use of the app; each use extends it (at most once a day). After 90 days without use you need to sign in again;</li>
           <li>during sign-in, a cookie (<code>__Host-aedjaeger_osm_auth</code>) with a check value against forgery, for at most 10 minutes;</li>
-          <li>in the server database, your account's OSM identifier and the OpenStreetMap access key, encrypted, until you sign out or for at most 12 hours.</li>
+          <li>in the server database, your account's OSM identifier and the OpenStreetMap access key, encrypted, for as long as the session exists. Signing out or the session expiring deletes both. You can also revoke access at any time in your OpenStreetMap account settings under authorised applications.</li>
         </ul>
         <p>Legal basis: Art. 6(1)(b) GDPR and, for the cookies, § 25(2) no. 2 TDDDG.</p>
 
