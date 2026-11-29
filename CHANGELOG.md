@@ -11,6 +11,7 @@ Alle relevanten Änderungen an AEDjaeger werden hier nachvollziehbar festgehalte
 
 ### Changed
 
+- Der Knopf „Mit OSM-Testserver anmelden“ ist standardmäßig versteckt. Er erscheint nur auf Geräten, die einmal `https://aedjaeger.de/?testserver` aufgerufen haben; `?testserver=aus` blendet ihn wieder aus. `OSM_DEV_LOGIN_ENABLED` bleibt der Hauptschalter. Ein offener Testserver-Vorgang und eine abgeschaltete Anmeldung am echten OSM zeigen den Knopf weiter an, damit niemand ohne Weg dasteht.
 - Anmeldung hält länger: Statt nach festen 12 Stunden läuft die Anmeldung erst nach 90 Tagen ohne Nutzung ab. Jedes Öffnen der App verlängert Sitzung und Cookie wieder auf 90 Tage (höchstens einmal am Tag). Der OSM-Zugangsschlüssel ist nicht mehr auf 12 Stunden begrenzt, bleibt aber an die Sitzung gebunden: Abmelden oder Ablauf löscht ihn. Wer bei der Umstellung angemeldet ist, meldet sich einmal neu an. Die Datenschutzerklärung ist angepasst.
 
 ### Fixed

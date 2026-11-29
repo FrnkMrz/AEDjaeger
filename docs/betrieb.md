@@ -14,7 +14,7 @@ Die in `server/worker.ts` verwendeten Einstellungen sind:
 | Einstellung | Art | Zweck |
 | --- | --- | --- |
 | `OSM_CLIENT_ID`, `OSM_REDIRECT_URI` | Variable | OSM-Anmeldung |
-| `OSM_DEV_LOGIN_ENABLED`, `OSM_DEV_CLIENT_ID`, `OSM_DEV_REDIRECT_URI` | Variable | optionale OSM-Testanmeldung |
+| `OSM_DEV_LOGIN_ENABLED`, `OSM_DEV_CLIENT_ID`, `OSM_DEV_REDIRECT_URI` | Variable | optionale OSM-Testanmeldung. Seit dem 29.11.2026 ist der Knopf in der App trotzdem versteckt und erscheint nur auf Geräten, die einmal `https://aedjaeger.de/?testserver` aufgerufen haben (`?testserver=aus` blendet ihn wieder aus). Ohne `OSM_DEV_LOGIN_ENABLED=true` bleibt er immer verborgen. Ausnahmen: ein offener Testserver-Vorgang oder abgeschaltete Anmeldung am echten OSM. Das ist nur ein Verstecken, kein Zugriffsschutz |
 | `OSM_DEV_CLIENT_SECRET` | Secret | OSM-Testanmeldung |
 | `OSM_OAUTH_ENCRYPTION_KEY` | Secret | verschlüsselte OSM-Token in D1 |
 | `OSM_DEV_WRITES_ENABLED` | Variable | bestätigt Schreiben ausschließlich auf OSM Dev |
