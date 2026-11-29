@@ -18,6 +18,7 @@ import { successSound } from "./sound/successSound";
 import { openSaveDialog, type SaveDialog, type SaveDialogOutcome } from "./ui/saveDialog";
 import { buildSaveLogLines, parseOSMApiLog, readSavedIds } from "./domain/saveLog";
 import { readStoredValue, removeStoredValue, writeStoredValue } from "./storage/safeStorage";
+import { applyTestServerUrlFlag, isTestServerShown } from "./auth/testServerVisibility";
 import { startUpdateWatcher } from "./pwa/updateCheck";
 import {
   askForLocationOnce,
@@ -153,6 +154,16 @@ let phoneLocationPermission: LocationPermission = "unknown";
 // Die einmalige Standortanfrage wird pro Seitenaufruf höchstens einmal versucht (und pro Gerät nur einmal gestellt).
 let locationAskAttempted = false;
 let oauthReturnFailed = new URLSearchParams(window.location.search).get("login") === "error";
+// Testserver-Knopf ein- oder ausblenden (`?testserver` bzw. `?testserver=aus`, siehe src/auth/testServerVisibility.ts).
+// Die Wahl bleibt im Gerät; der Parameter verschwindet sofort aus der Adresse, damit er nicht in Lesezeichen landet.
+const addressWithoutTestServerFlag = applyTestServerUrlFlag(new URL(window.location.href));
+if (addressWithoutTestServerFlag) {
+  history.replaceState(
+    null,
+    "",
+    `${addressWithoutTestServerFlag.pathname}${addressWithoutTestServerFlag.search}${addressWithoutTestServerFlag.hash}`,
+  );
+}
 let searchRetryTimer: number | undefined;
 // Keep a stable ID while this photo is active; the server uses it to avoid double reservations after retries.
 let activePositionPicker: { destroy(): void } | undefined;
@@ -444,7 +455,14 @@ function accountViewContext() {
     tv,
     accountState,
     productionLoginAvailable,
-    developmentLoginAvailable,
+    // Den Testserver-Knopf sieht nur, wer ihn mit `?testserver` eingeblendet hat. Ausnahmen, damit niemand ohne Weg
+    // dasteht: Ein offener Vorgang am Testserver wartet auf die Rückkehr dorthin, oder die Anmeldung am echten OSM ist
+    // abgeschaltet und der Testserver wäre sonst der einzige, aber unsichtbare Zugang.
+    developmentLoginAvailable:
+      developmentLoginAvailable &&
+      (isTestServerShown() ||
+        !productionLoginAvailable ||
+        Boolean(pendingDevelopmentWrite && !isProductionWrite(pendingDevelopmentWrite))),
     photoSelectionPending: photoSession.selectionPending,
     activePhotoDraft: hasActivePhotoDraft(state),
     pendingDevelopmentWrite: Boolean(pendingDevelopmentWrite),
