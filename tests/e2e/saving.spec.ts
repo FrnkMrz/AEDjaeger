@@ -505,7 +505,7 @@ test("the save dialog shows the server steps, the node and changeset numbers and
   const log = saveDialog.getByRole("log");
   await expect(log).toContainText("Anfrage an den AEDjaeger-Server gesendet");
   await expect(log).toContainText("POST /api/osm/development/check-date");
-  await expect(log).toContainText("AED frisch vom Testserver gelesen");
+  await expect(log).toContainText("Aktuellen AED-Eintrag geladen");
   await expect(log).toContainText("PUT /api/0.6/changeset/create → 200");
   await expect(log).toContainText("Änderungssatz angelegt");
   await expect(log).toContainText("Änderung hochgeladen");

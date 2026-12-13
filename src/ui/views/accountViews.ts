@@ -40,7 +40,6 @@ function signInLinks(context: AccountViewContext): string {
 /** Die OSM-Anmeldung ist Voraussetzung für alle Arbeitsfunktionen der App. */
 export function loginEntry(context: AccountViewContext): string {
   const registerLink = `<a class="account-create-link" href="https://www.openstreetmap.org/user/new" target="_blank" rel="noopener noreferrer">${context.t("accountCreate")}</a>`;
-  const createHelp = `<p class="account-create-help">${context.t("accountCreateHelp")}</p>`;
   let status = "";
   let actions = "";
   const pendingRecovery = context.pendingDevelopmentWrite
@@ -68,14 +67,12 @@ export function loginEntry(context: AccountViewContext): string {
 
   return `<section class="login-card" aria-labelledby="login-title">
     <div class="empty-illustration" aria-hidden="true"><span class="device-card">${context.illustrationMarkup}</span><span class="scan-corner corner-a"></span><span class="scan-corner corner-b"></span><span class="scan-corner corner-c"></span><span class="scan-corner corner-d"></span></div>
-    <p class="hero-kicker"><span></span>${context.t("eyebrow")}</p>
     <h1 id="login-title" tabindex="-1">${context.t("accountGateTitle")}</h1>
     <p class="login-intro">${context.t("accountGateIntro")}</p>
-    <p class="login-requirement">${context.t("accountRequired")}</p>
     ${status ? `<div class="login-status-wrap">${status}</div>` : ""}
     ${actions ? `<div class="login-actions">${actions}</div>` : ""}
     ${pendingRecovery}
-    <div class="account-create">${registerLink}${createHelp}</div>
+    <div class="account-create">${registerLink}</div>
     <p class="login-credentials-note">${context.t("accountCredentialsNote")}</p>
   </section>`;
 }

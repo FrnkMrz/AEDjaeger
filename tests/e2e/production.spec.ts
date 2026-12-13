@@ -497,3 +497,25 @@ test("without the correction switch the real-OSM form locks existing values", as
   await expect(page.locator("#detail-group-access")).toContainText("Schon eingetragen");
   await expect(page.locator("#detail-access-yes")).toHaveCount(0);
 });
+
+test("in production mode the info dialog shows the real-OSM notice without pilot restriction", async ({ page }) => {
+  await page.route("**/api/auth/session", (route) =>
+    route.fulfill({
+      json: {
+        authenticated: true,
+        loginAvailable: true,
+        developmentLoginAvailable: false,
+        developmentSession: false,
+        productionWriteAvailable: true,
+        productionWriteOwnerHash: productionOwnerHash,
+      },
+    }),
+  );
+  await page.goto("/");
+  await page.locator("#open-info").click();
+  const dialog = page.locator("#info-dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator(".account-section")).toContainText("unter deinem OpenStreetMap-Konto gespeichert");
+  await expect(dialog.locator(".account-section")).not.toContainText("nicht freigegeben");
+  await expect(dialog.locator(".account-section")).not.toContainText("Testserver");
+});
