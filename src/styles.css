@@ -1379,6 +1379,15 @@ button.chip:focus-visible {
   color: var(--muted);
 }
 
+/* Verhindert, dass Scrollen im Dialog oder auf dem Hintergrund die Seite dahinter mitbewegt. */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
 /* Speicher-Fenster (src/ui/saveDialog.ts): öffnet sich beim Speichern und zeigt Schritt für Schritt, was passiert.
    Aufbau wie das Upload-Fenster der Hydranten-App: Symbol, Überschrift, scrollbares Protokoll, Nummern, ein Knopf.
    Das Protokoll ist dunkel und in Festbreitenschrift, damit es sich klar vom übrigen Text abhebt. */

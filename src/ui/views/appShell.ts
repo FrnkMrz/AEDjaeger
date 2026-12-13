@@ -17,6 +17,7 @@ export type AppShellContext = {
   photoSelectionError: boolean;
   photoCheckAvailable: boolean;
   developmentSession: boolean;
+  productionWriteAvailable: boolean;
   successSoundEnabled: boolean;
   brandIsDisabled: boolean;
   connectionLamp: string;
@@ -43,6 +44,7 @@ export function renderAppShell(context: AppShellContext): string {
     photoSelectionError,
     photoCheckAvailable,
     developmentSession,
+    productionWriteAvailable,
     successSoundEnabled,
     brandIsDisabled,
     connectionLamp,
@@ -66,7 +68,7 @@ export function renderAppShell(context: AppShellContext): string {
       ${
         authenticated
           ? `<main>
-        <section class="hero ${isReady ? "" : "hero-compact"}"><div class="hero-kicker"><span></span>${t("eyebrow")}</div><h1>${isReady ? t("title") : isChecking ? t("checking") : t("tagline")}</h1>${isReady ? `<p>${t("intro")}</p>` : ""}</section>
+        <section class="hero ${isReady ? "" : "hero-compact"}"><h1>${isReady ? t("title") : isChecking ? t("checking") : t("tagline")}</h1>${isReady ? `<p>${t("intro")}</p>` : ""}</section>
         <section class="capture-card" aria-live="polite" aria-atomic="false">
           <div class="capture-content">${
             isReady
@@ -79,14 +81,14 @@ export function renderAppShell(context: AppShellContext): string {
           : `<main class="login-main">${loginEntry()}</main>`
       }
       <footer><span>${sourceNote}</span><span class="build-mark" id="build-mark">${escapeHtml(buildVersion)}</span></footer>
-      <dialog class="info-dialog" id="info-dialog" aria-labelledby="info-title" aria-describedby="info-intro">
+      <dialog class="info-dialog" id="info-dialog" closedby="any" aria-labelledby="info-title" aria-describedby="info-intro">
         <div class="info-dialog-content">
           <div class="info-dialog-header"><div><p class="eyebrow">${t("appName")}</p><h2 id="info-title">${t("aboutTitle")}</h2></div><form method="dialog"><button class="dialog-close" aria-label="${t("closeInfo")}">×</button></form></div>
           <p class="info-intro" id="info-intro">${t("aboutIntro")}</p>
           <section class="info-section"><h3>${t("infoHowTitle")}</h3><p>${t("infoHowBody")}</p><h3>${t("infoLimitsTitle")}</h3><p>${t("infoLimitsBody")}</p></section>
           <section class="info-section legal-links"><h3>${t("legalTitle")}</h3><p><a href="/impressum${legalAnchor}" target="_blank" rel="noopener">${t("legalImprint")}</a> · <a href="/datenschutz${legalAnchor}" target="_blank" rel="noopener">${t("legalPrivacy")}</a></p></section>
           <section class="info-section icon-credits"><h3>${t("iconCreditsTitle")}</h3><p>${t("iconCreditsBody")} <a href="https://github.com/mapbox/maki/blob/main/icons/defibrillator.svg" target="_blank" rel="noopener noreferrer">${t("iconCreditsSource")}</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">${t("iconCreditsLicense")}</a>.</p></section>
-          ${authenticated ? `<section class="info-section account-section"><h3>${developmentSession ? t("accountDevSignedIn") : t("accountSignedIn")}</h3><p>${developmentSession ? t("accountDevNotice") : t("accountIdentityOnly")}</p><button class="account-button" id="osm-sign-out" type="button">${t("accountSignOut")}</button></section>` : ""}
+          ${authenticated ? `<section class="info-section account-section"><h3>${developmentSession ? t("accountDevSignedIn") : t("accountSignedIn")}</h3><p>${developmentSession ? t("accountDevNotice") : productionWriteAvailable ? t("accountProductionNotice") : t("accountIdentityOnly")}</p><button class="account-button" id="osm-sign-out" type="button">${t("accountSignOut")}</button></section>` : ""}
           <label class="sound-toggle"><input type="checkbox" id="success-sound-toggle" ${successSoundEnabled ? "checked" : ""} /><span>${tv("soundToggle")}</span></label>
           <p class="build-version" id="build-version">${escapeHtml(buildVersion)}</p>
         </div>

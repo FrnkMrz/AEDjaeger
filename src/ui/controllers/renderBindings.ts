@@ -27,9 +27,29 @@ export function bindRenderedControls(app: HTMLElement, context: RenderBindingsCo
     if (createButton) createButton.disabled = !absenceConfirmation.checked;
   });
 
+  const infoDialog = app.querySelector<HTMLDialogElement>("#info-dialog");
   app.querySelector<HTMLButtonElement>("#open-info")?.addEventListener("click", () => {
-    app.querySelector<HTMLDialogElement>("#info-dialog")?.showModal();
+    infoDialog?.showModal();
   });
+  // Fallback für Browser ohne natives closedby="any" (z. B. Safari): Tippen auf den Hintergrund schließt den Info-Dialog.
+  if (infoDialog && !("closedBy" in HTMLDialogElement.prototype)) {
+    const isOutside = (event: PointerEvent): boolean => {
+      const rect = infoDialog.getBoundingClientRect();
+      return (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      );
+    };
+    let pressedOutside = false;
+    infoDialog.addEventListener("pointerdown", (event) => {
+      pressedOutside = isOutside(event);
+    });
+    infoDialog.addEventListener("pointerup", (event) => {
+      if (pressedOutside && isOutside(event)) infoDialog.close();
+    });
+  }
   app.querySelector<HTMLButtonElement>("#connection-lamp")?.addEventListener("click", context.openAccountFromLamp);
   app.querySelector<HTMLInputElement>("#success-sound-toggle")?.addEventListener("change", (event) => {
     context.onSoundToggle((event.target as HTMLInputElement).checked);

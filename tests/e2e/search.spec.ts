@@ -448,9 +448,7 @@ test("a reviewed nearby AED can be rejected before preparing a separate new entr
   await page.getByRole("button", { name: "Neuen AED vorbereiten" }).click();
   await page.getByRole("button", { name: "Weiter ohne Angaben" }).click();
   await expect(page.getByRole("heading", { name: "Vorschau für neuen AED" })).toBeVisible();
-  await expect(page.locator(".capture-content")).toContainText(
-    "Die angezeigten nahen AED-Einträge wurden als andere Geräte bestätigt.",
-  );
+  await expect(page.locator(".capture-content")).toContainText("Nahe Einträge wurden als andere Geräte bestätigt.");
   await expect(page.getByRole("button", { name: "Testserver: AED eintragen" })).toBeDisabled();
   await page.locator("#new-aed-absence-confirmed").check();
   await page.getByRole("button", { name: "Testserver: AED eintragen" }).click();
@@ -503,7 +501,7 @@ test("a location outside the supported region gets a clear coverage message with
   await page.getByRole("button", { name: "AED oder Gehäuse gesehen – weiter" }).click();
   await beginNearbySearch(page);
   await expect(page.locator(".capture-content")).toContainText(
-    "Dieser Standort liegt außerhalb der AED-Datenabdeckung",
+    "Dieser Standort liegt außerhalb der aktuellen Datenabdeckung",
   );
   await expect(page.getByRole("button", { name: "Standort und AEDs erneut suchen" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Neuen AED vorbereiten" })).toHaveCount(0);

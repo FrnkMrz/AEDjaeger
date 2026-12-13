@@ -844,6 +844,7 @@ function render(restoreFlowFocus = false, preserveOpenInfoDialog = false): void 
     photoSelectionError: photoSession.selectionError,
     photoCheckAvailable,
     developmentSession,
+    productionWriteAvailable,
     successSoundEnabled: successSound.isEnabled(),
     brandIsDisabled: hasUnresolvedSave(state),
     connectionLamp: connectionLamp(),

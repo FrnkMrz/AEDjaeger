@@ -11,11 +11,14 @@ Alle relevanten Änderungen an AEDjaeger werden hier nachvollziehbar festgehalte
 
 ### Changed
 
+- Oberfläche und Texte in allen sechs Sprachen auf das Wesentliche gekürzt: schmälere Start- und Anmeldekarte ohne dekorative Zusatzzeilen und doppelte Hinweise, gestraffter Info-Dialog ohne „Pilot“-Vermerk und ohne „Pilotversion“ in der Fußzeile. Der Info-Dialog lässt sich jetzt auch durch Antippen außerhalb schließen (`closedby="any"` mit Fallback) und verhindert Mitschrollen des Hintergrunds.
 - Der Knopf „Mit OSM-Testserver anmelden“ ist standardmäßig versteckt. Er erscheint nur auf Geräten, die einmal `https://aedjaeger.de/?testserver` aufgerufen haben; `?testserver=aus` blendet ihn wieder aus. `OSM_DEV_LOGIN_ENABLED` bleibt der Hauptschalter. Ein offener Testserver-Vorgang und eine abgeschaltete Anmeldung am echten OSM zeigen den Knopf weiter an, damit niemand ohne Weg dasteht.
 - Anmeldung hält länger: Statt nach festen 12 Stunden läuft die Anmeldung erst nach 90 Tagen ohne Nutzung ab. Jedes Öffnen der App verlängert Sitzung und Cookie wieder auf 90 Tage (höchstens einmal am Tag). Der OSM-Zugangsschlüssel ist nicht mehr auf 12 Stunden begrenzt, bleibt aber an die Sitzung gebunden: Abmelden oder Ablauf löscht ihn. Wer bei der Umstellung angemeldet ist, meldet sich einmal neu an. Die Datenschutzerklärung ist angepasst.
 
 ### Fixed
 
+- Info-Dialog, Speicher-Protokoll und Neuanlage-Vorschau nennen im echten OpenStreetMap-Betrieb nicht mehr fälschlicherweise den „Testserver“ oder „Änderungen am echten OpenStreetMap sind nicht freigegeben“ (alle sechs Sprachen).
+- `biome.jsonc` an Biome 2.6.10 angepasst, sodass `npm run lint` ohne Schema-Hinweis durchläuft.
 - AED-Archiv wieder nutzbar: Die OpenFireMap-Pipeline meldet ihre Länderextrakte seit dem 28.11.2026 mit dem Status `local_source`. Suche und Live-Check kannten ihn nicht und hielten das ganze Archiv für veraltet (Testserver-Sitzungen ohne Archiv-Treffer, täglicher Live-Check rot). Der Status gilt jetzt als gültig; die Frische prüft weiter der Zeitstempel (höchstens 5 Tage), unbekannte Statuswerte gelten weiter als Ausfall.
 - Info-Dialog: Der Abschnitt „Grenzen des Piloten“ sagte noch, Änderungen gingen nur an den OSM-Testserver. Er nennt jetzt das Speichern im echten OpenStreetMap (sechs Sprachen).
 

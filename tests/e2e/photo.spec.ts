@@ -379,11 +379,11 @@ test("without the server flag the photo never leaves the device", async ({ page 
   });
   await page.goto("/");
   // Ohne Freigabe bleibt auch die Startseite bei der Zusage „bleibt auf dem Gerät“.
-  await expect(page.locator(".capture-actions")).toContainText("nicht an einen Bilddienst gesendet");
+  await expect(page.locator(".capture-actions")).toContainText("Dein Foto bleibt auf deinem Gerät.");
   await page.locator("#file-input").setInputFiles("tests/fixtures/photo-with-gps.jpg");
   // Bisheriger Ablauf: Selbstbestätigung und Zusage „bleibt auf dem Gerät“.
   await expect(page.getByRole("button", { name: "AED oder Gehäuse gesehen – weiter" })).toBeVisible();
-  await expect(page.locator(".capture-content")).toContainText("nicht an einen Bilddienst gesendet");
+  await expect(page.locator(".capture-content")).toContainText("Das Foto bleibt auf deinem Gerät.");
   await expect(page.locator('[data-action="check-photo"]')).toHaveCount(0);
   expect(uploads).toBe(0);
 });
