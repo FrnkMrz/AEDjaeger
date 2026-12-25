@@ -272,6 +272,14 @@ a:hover {
   align-items: center;
 }
 
+.hero-grid > *,
+.guide-split > *,
+.steps-grid > *,
+.shots-grid > *,
+.toc-grid > * {
+  min-width: 0;
+}
+
 @media (min-width: 820px) {
   .hero {
     padding: 3.5rem 0 2.5rem;
@@ -538,6 +546,7 @@ a:hover {
 
 /* Responsive OSM Tag Table */
 .table-wrap {
+  max-width: 100%;
   overflow-x: auto;
   margin-top: 1rem;
   border: 1px solid var(--border);
