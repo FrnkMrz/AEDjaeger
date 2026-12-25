@@ -5,8 +5,7 @@ const SEARCH_INTERVAL_MS = 30_000;
 const SEARCH_INTERVAL_SECONDS = SEARCH_INTERVAL_MS / 1_000;
 
 export type SearchSlotReservation =
-  | { reserved: true; nextAllowedAt: number }
-  | { reserved: false; retryAfterSeconds: number };
+  { reserved: true; nextAllowedAt: number } | { reserved: false; retryAfterSeconds: number };
 
 /** Limit repeated searches by the same OSM account without storing location or results. */
 export async function reserveSearchSlot(

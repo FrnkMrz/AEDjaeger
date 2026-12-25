@@ -2,13 +2,7 @@ import type { TranslationKey } from "../../i18n/translations";
 import type { FlowMessageKey } from "../../i18n/flowTranslations";
 
 export type AccountState =
-  | "checking"
-  | "not-configured"
-  | "connection-error"
-  | "login-error"
-  | "signed-out"
-  | "signed-in"
-  | "logout-error";
+  "checking" | "not-configured" | "connection-error" | "login-error" | "signed-out" | "signed-in" | "logout-error";
 
 type Translate = (key: TranslationKey, values?: Record<string, number | string>) => string;
 type TranslateFlow = (key: FlowMessageKey, values?: Record<string, number | string>) => string;
