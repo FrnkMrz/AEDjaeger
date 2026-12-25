@@ -1,7 +1,7 @@
 {
   "name": "aedjaeger",
   "private": true,
-  "version": "26.12.0",
+  "version": "26.12.1",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "vite",
     "dev:worker": "npm run build && node scripts/run-wrangler.mjs dev",
-    "build": "tsc --noEmit && vite build && node scripts/check-precache.mjs",
+    "help:build": "node scripts/build-help.mjs",
+    "build": "node scripts/build-help.mjs && tsc --noEmit && vite build && node scripts/check-precache.mjs",
     "worker:check": "node scripts/run-wrangler.mjs check",
     "worker:deploy": "node scripts/run-wrangler.mjs deploy",
     "check:d1-migrations": "node scripts/check-d1-migrations.mjs",

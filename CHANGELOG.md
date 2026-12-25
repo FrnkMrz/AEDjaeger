@@ -4,6 +4,13 @@ Alle relevanten Änderungen an AEDjaeger werden hier nachvollziehbar festgehalte
 
 ## [Unreleased]
 
+## [26.12.1] - 2026-12-25
+
+### Added
+
+- Eigene statische Dokumentations- und Hilfeseite unter `/help/` in allen sechs App-Sprachen (Deutsch, Englisch, Polnisch, Japanisch, Französisch, Spanisch) im Stil der Hydrantenjäger-Doku – komplett ohne externe Server, Tracking oder JavaScript, mit echten mobilen Screenshots aller Ablaufschritte, OSM-Tag-Übersicht und FAQ.
+- Direkter Link zur passenden Sprachfassung der Anleitung im Info-Dialog der App und in `README.md`.
+
 ### Fixed
 
 - Ältere oder zeitlich nicht sicher einzuordnende Prüfungen überschreiben keine vorhandenen OSM-Prüfdaten; leere Changesets werden bei Fehlern geschlossen.

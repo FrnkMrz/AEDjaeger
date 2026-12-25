@@ -2,7 +2,7 @@
 
 Sammlung von Informationen, Links und Ideen für eine sehr einfache mobile App, mit der Menschen Defibrillatoren (AEDs) in OpenStreetMap erfassen und bestehende Einträge verbessern können.
 
-**Stand:** 25. Dezember 2026 · **Version:** 26.12.0 · **Adresse:** [aedjaeger.de](https://aedjaeger.de) · **Lizenz:** MIT · **Sprache:** Deutsch
+**Stand:** 25. Dezember 2026 · **Version:** 26.12.1 · **Adresse:** [aedjaeger.de](https://aedjaeger.de) · **Hilfe:** [aedjaeger.de/help/](https://aedjaeger.de/help/) · **Lizenz:** MIT · **Sprache:** Deutsch
 
 Der maßgebliche Projekt- und Abnahmestatus mit der aktuellen Reihenfolge offener Aufgaben steht in [Entscheidungen und nächste Schritte](docs/offene-fragen.md).
 

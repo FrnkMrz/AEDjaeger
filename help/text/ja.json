@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "title": "ヘルプ・使い方 · AEDjaeger",
+    "description": "AEDjaegerの使い方：現地でAEDを撮影し、OpenStreetMapの登録を確認・更新・新規登録する方法をわかりやすく解説します。"
+  },
+  "ui": {
+    "skip": "本文へ移動",
+    "docsBadge": "ヘルプ",
+    "langLabel": "言語を選択",
+    "openApp": "アプリを開く",
+    "tocLabel": "目次",
+    "versionLabel": "バージョン",
+    "footerNav": "フッターメニュー",
+    "imprint": "運営者情報",
+    "privacy": "プライバシー"
+  },
+  "hero": {
+    "eyebrow": "ドキュメント · バージョン 26.12",
+    "title": "AEDの確認・登録をスマホでかんたんに",
+    "lead": "AEDjaegerはOpenStreetMap向けの無料・広告なしのWebアプリです。現地で写真を1枚撮るだけで、近くのAEDを検索し、設置確認や新規登録をスムーズに行えます。",
+    "ctaApp": "AEDjaegerを開く",
+    "ctaGuide": "クイックガイドを読む",
+    "shotAlt": "スマートフォン上のAEDjaeger起動画面（AEDを撮影・写真を選択ボタン）",
+    "shotCaption": "起動画面：写真1枚ですぐに始められます。"
+  },
+  "toc": [
+    { "id": "start", "title": "1. はじめに", "desc": "ホーム画面への追加と基本手順" },
+    { "id": "konto", "title": "2. OSMログイン", "desc": "アカウント・90日間維持・安全性" },
+    { "id": "erfassen", "title": "3. 確認と新規登録", "desc": "距離ルール・確認・保存画面" },
+    { "id": "details", "title": "4. 詳細情報", "desc": "対応するOSMタグ一覧" },
+    { "id": "faq", "title": "5. よくある質問", "desc": "プライバシー・制限・テストサーバー" }
+  ],
+  "stepsTitle": "AEDjaegerの基本ステップ",
+  "stepsIntro": "移動中でも迷わず使えるよう、複雑な地図操作や長い入力画面を省いています。",
+  "steps": [
+    {
+      "title": "写真を撮る",
+      "body": "現地でAED本体または収納ボックスを撮影します（撮影直後の写真選択も可）。写真は端末内に残ります。"
+    },
+    {
+      "title": "周辺を確認する",
+      "body": "写真のGPSまたは端末の位置情報を使い、OpenStreetMapの最新データから近くのAEDを検索します。"
+    },
+    {
+      "title": "確認して保存する",
+      "body": "一致するAEDがあれば1タップで確認日を保存。処理ログと完了音で結果がはっきりわかります。"
+    }
+  ],
+  "start": {
+    "title": "1. はじめに・インストール方法",
+    "intro": "AEDjaegerはモバイルブラウザ（aedjaeger.de）で動作し、通常のアプリのようにホーム画面に追加できます。",
+    "installTitle": "スマートフォンに追加する（PWA）",
+    "installItems": [
+      "<strong>iPhone / iPad（Safari）：</strong> <code>https://aedjaeger.de</code> を開く → 共有ボタン → <strong>ホーム画面に追加</strong>。",
+      "<strong>Android（Chrome）：</strong> <code>https://aedjaeger.de</code> を開く → メニュー（⋮） → <strong>アプリをインストール</strong> または <strong>ホーム画面に追加</strong>。",
+      "<strong>メリット：</strong> 緑のAEDjaegerアイコンから全画面で起動でき、新しいバージョンも自動で確認します。"
+    ],
+    "workflowTitle": "なぜ地図画面から始まらないのですか？",
+    "workflowBody": "AEDの前ではスピードが大切です。そのため最初はカメラから始まり、地図は候補の比較や新規登録の位置確認など必要な場面でのみ表示されます。",
+    "emergencyNote": "重要：緊急時はまず救急通報（日本では119、欧州では112）を行ってください。OpenStreetMapのデータは不完全または古い場合があります。",
+    "shotAlt": "AEDjaegerの周辺検索画面（概要地図と番号付き候補一覧）",
+    "shotCaption": "概要地図と距離付きの候補一覧。"
+  },
+  "account": {
+    "title": "2. OpenStreetMapアカウントとログイン",
+    "intro": "登録内容はオープン地図OpenStreetMap（OSM）に直接反映されるため、無料のOSMアカウントでログインします。",
+    "items": [
+      "<strong>一度ログインすれば90日間有効：</strong> アプリを使うたびにセッションが自動で90日間延長されます。",
+      "<strong>パスワードはOSMのみに入力：</strong> 公式OAuthで <code>openstreetmap.org</code> 上で認証するため、AEDjaegerがパスワードを見ることはありません。",
+      "<strong>右上の接続ランプ：</strong> 緑は接続済み（タップで情報・ログアウト）、赤はログイン画面を開きます。",
+      "<strong>アカウントをお持ちでない場合：</strong> ログイン画面から無料のOpenStreetMap登録ページへ直接進めます。"
+    ],
+    "securityNote": "プレビュー画面で明示的に確認するまで、AEDjaegerがOpenStreetMapへ書き込むことはありません。"
+  },
+  "capture": {
+    "title": "3. AEDの確認・更新・新規登録",
+    "intro": "明確な距離基準により、重複登録や誤った紐付けを防ぎます。",
+    "distancesTitle": "位置情報と距離の基準",
+    "distancesItems": [
+      "<strong>写真GPSを優先：</strong> 写真にGPSがあれば優先して使用します。撮影から5分以内のカメラ写真にGPSがない場合は、許可後に端末の位置情報を自動で使用します。",
+      "<strong>10 m以内：</strong> 一致候補として1タップで「存在を確認」または詳細の追記ができます。",
+      "<strong>10〜50 m：</strong> 近隣の参考表示。直接確認には遠すぎますが、重複登録を防ぐため新規登録前にご確認ください。",
+      "<strong>新規AED登録（最大100 m）：</strong> 実際のOpenStreetMapへの新規登録は写真GPSまたは端末の位置情報（100 m以内）が必須です。地図上で手動指定した点だけでは登録できません。"
+    ],
+    "confirmTitle": "クイック確認と詳細入力",
+    "confirmBody": "クイック確認では確認日（<code>check_date</code>）のみを更新し、他のタグは一切変更しません。古い撮影日でOSMの新しい確認日を上書きすることはありません。",
+    "saveTitle": "わかりやすい保存ログと完了音",
+    "saveBody": "保存時はノード取得・チェンジセット作成・送信・完了の各手順とOSM番号が表示されます。保存が確定すると短い完了音が鳴ります（情報画面でオフにできます）。",
+    "shotAlt": "AEDjaegerの確認画面（確認日とOpenStreetMapに保存ボタン）",
+    "shotCaption": "既存AEDの確認画面：1タップで保存できます。"
+  },
+  "details": {
+    "title": "4. 詳細情報とOSMタグ一覧",
+    "intro": "新規登録・既存AEDのどちらでも、役立つ詳細情報を任意で追加（または許可時に修正）できます。",
+    "body": "すべての項目は任意です。初期値は「わからない」になっており、未選択のタグは書き込まれません。既存の他タグは保持され、削除されることはありません。",
+    "colField": "アプリの項目",
+    "colTag": "OSMタグ",
+    "colExample": "入力例・補足",
+    "rows": [
+      { "field": "設置場所", "tag": "defibrillator:location", "example": "入口、ロビー、外壁左側など" },
+      { "field": "利用対象", "tag": "access", "example": "yes（誰でも）、customers（利用者）、private" },
+      { "field": "利用可能時間", "tag": "opening_hours", "example": "24/7 または Mo-Fr 08:00-18:00" },
+      { "field": "屋内・屋外", "tag": "indoor", "example": "yes（屋内）または no（屋外）" },
+      { "field": "階数", "tag": "level", "example": "屋内のみ：0＝1階、-1＝地下1階" },
+      { "field": "管理者", "tag": "operator", "example": "自治体、消防、施設名など" },
+      { "field": "電話番号", "tag": "phone", "example": "管理・問い合わせ番号（緊急番号は不可）" },
+      { "field": "メモ", "tag": "description", "example": "見つけやすくするための補足" },
+      { "field": "管理番号", "tag": "ref", "example": "本体やボックスに記載された番号" }
+    ],
+    "safetyNote": "安全とプライバシーのため、AEDjaegerは解錠コード（defibrillator:code）を収集せず、写真もOpenStreetMapへアップロードしません。",
+    "shotAlt": "AEDjaegerの詳細入力フォーム（設置場所・利用対象・時間帯・屋内外）",
+    "shotCaption": "詳細フォーム：押しやすい大きなボタンで「わからない」が初期値。"
+  },
+  "gallery": {
+    "title": "画面で見る全体の流れ",
+    "intro": "撮影から保存完了までの全ステップを実際の画面で確認できます。",
+    "items": [
+      { "img": "01-start", "title": "起動", "caption": "すぐにカメラを起動。", "alt": "AEDjaegerの起動画面" },
+      { "img": "02-search", "title": "周辺検索", "caption": "地図と番号付き候補一覧。", "alt": "AEDjaegerの検索画面" },
+      { "img": "03-confirm", "title": "確認", "caption": "確認日を見てそのまま保存。", "alt": "AEDjaegerの確認画面" },
+      {
+        "img": "04-details",
+        "title": "詳細入力",
+        "caption": "任意の詳細情報を追加。",
+        "alt": "AEDjaegerの詳細フォーム"
+      },
+      {
+        "img": "05-saved",
+        "title": "保存完了",
+        "caption": "処理ログ・OSM番号・完了音。",
+        "alt": "AEDjaegerの保存完了画面"
+      }
+    ]
+  },
+  "faq": {
+    "title": "5. よくある質問（FAQ）",
+    "intro": "プライバシー、制限、テスト方法についてのよくある質問です。",
+    "items": [
+      {
+        "q": "撮影した写真はどう扱われますか？",
+        "a": "標準では写真は端末内のみにとどまり、保存やOpenStreetMapへの送信は行われません。任意の写真チェックが有効で明示的にタップした場合のみ、EXIF・GPSを除いた縮小画像が一時的にOpenAIへ送られます。"
+      },
+      {
+        "q": "保存中に通信が切れた場合はどうなりますか？",
+        "a": "進行中の保存処理は端末とサーバーに記録されます。通信が途切れた場合は「結果不明」と表示し、再確認時にOpenStreetMapの実際の状態を確認するため二重登録になりません。"
+      },
+      {
+        "q": "OpenStreetMapへの書き込み制限はありますか？",
+        "a": "はい。共有データベース保護のため、標準では1アカウントあたりUTC1日20回まで、同じAEDは24時間に最大5回までです。すでに最新の確認日は回数に含まれません。"
+      },
+      {
+        "q": "本番データを変えずに試したりデモしたりできますか？",
+        "a": "<code>https://aedjaeger.de/?testserver</code> を一度開くと、OSMテストサーバー用ログインボタンが表示されます。研修やデモに最適です。<code>?testserver=aus</code> で再び非表示にできます。"
+      },
+      {
+        "q": "AEDjaegerはオープンソースですか？",
+        "a": "はい。OpenFireMapと同様に、全ソースコードをGitHub上でMITライセンスのもと公開しています。"
+      }
+    ]
+  }
+}
