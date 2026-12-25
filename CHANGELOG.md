@@ -1,22 +1,37 @@
 # Changelog
 
-Alle relevanten Änderungen an AEDjaeger werden hier nachvollziehbar festgehalten. Das Format folgt den Grundideen von [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) und verwendet Versionen im Format `MAJOR.MINOR.PATCH`.
+Alle relevanten Änderungen an AEDjaeger werden hier nachvollziehbar festgehalten. Das Format folgt den Grundideen von [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) und verwendet ab `26.12.0` Kalenderversionen im Format `JJ.M.PATCH` (wie bei OpenFireMap, ohne führende Null im Monat).
 
 ## [Unreleased]
 
+### Fixed
+
+- Ältere oder zeitlich nicht sicher einzuordnende Prüfungen überschreiben keine vorhandenen OSM-Prüfdaten; leere Changesets werden bei Fehlern geschlossen.
+
+## [26.12.0] - 2026-12-25
+
+> Erstes öffentliches Release unter `https://aedjaeger.de` (MIT-Lizenz, `workers.dev` abgeschaltet, täglicher Cron-Löschlauf, D1-Indizes, gehärtetes OSM-Schreiben, bereinigte Oberfläche und Dokumentation).
+
 ### Added
 
+- MIT-Lizenz (`LICENSE` und `package.json`, wie bei OpenFireMap).
+- Anzeige der Release-Version (`26.12.0`) zusätzlich zur Build-Revision in Fußzeile und Info-Dialog.
+- Täglicher Cloudflare-Cron-Aufräumlauf (`scheduled` um 03:17 UTC) löscht abgelaufene Sitzungen, OAuth-Vorgänge, Cooldowns, Analyse-Budgets und Schreibvorgänge unabhängig von laufendem Verkehr; neue additive D1-Migration `0015_add_cleanup_indexes.sql` verhindert Full-Table-Scans bei Login, Suche und Bereinigung.
 - Impressum (`/impressum`) und Datenschutzerklärung (`/datenschutz`) auf Deutsch und Englisch, erreichbar im Info-Dialog unter „Rechtliches“ (in allen sechs Sprachen beschriftet; außer auf Deutsch führen die Links zur englischen Fassung). Anbieterangaben wie bei OpenFireMap. Statische Seiten ohne Skript und ohne fremde Server.
 - Grenzen am echten OSM einstellbar: Die Worker-Variablen `OSM_PROD_DAILY_WRITE_LIMIT` (Schreibvorgänge je Konto und UTC-Tag, Standard 20, erlaubt 1 bis 500) und `OSM_PROD_AED_WRITE_LIMIT` (Änderungen je AED in 24 Stunden, Standard 5, erlaubt 1 bis 50) wirken ohne Deploy. Leere, ungültige oder zu große Werte gelten als Standard. Erreicht jemand eine Grenze, nennt die App die eingestellten Zahlen in allen sechs Sprachen.
 
 ### Changed
 
+- Mobile Bedienung geschärft: Neuanlage-Schaltflächen in der Trefferliste klarer hervorgehoben (`button-secondary`), früher Hinweis bei selbst gesetztem Kartenpunkt im echten OSM-Betrieb (statt erst nach dem Detailformular), doppeltes Antippen von Standort-Schnellwörtern wird ignoriert, größerer Abstand zwischen Treffer-Schaltflächen und berührungsfreundliches Datumsfeld.
+- `workers.dev`-Adresse abgeschaltet (`"workers_dev": false` in `wrangler.jsonc`); die App läuft produktiv ausschließlich unter `https://aedjaeger.de`. Datenschutzerklärung an den täglichen Cron-Löschlauf und die tatsächliche Speicherung angepasst.
 - Oberfläche und Texte in allen sechs Sprachen auf das Wesentliche gekürzt: schmälere Start- und Anmeldekarte ohne dekorative Zusatzzeilen und doppelte Hinweise, gestraffter Info-Dialog ohne „Pilot“-Vermerk und ohne „Pilotversion“ in der Fußzeile. Der Info-Dialog lässt sich jetzt auch durch Antippen außerhalb schließen (`closedby="any"` mit Fallback) und verhindert Mitschrollen des Hintergrunds.
 - Der Knopf „Mit OSM-Testserver anmelden“ ist standardmäßig versteckt. Er erscheint nur auf Geräten, die einmal `https://aedjaeger.de/?testserver` aufgerufen haben; `?testserver=aus` blendet ihn wieder aus. `OSM_DEV_LOGIN_ENABLED` bleibt der Hauptschalter. Ein offener Testserver-Vorgang und eine abgeschaltete Anmeldung am echten OSM zeigen den Knopf weiter an, damit niemand ohne Weg dasteht.
 - Anmeldung hält länger: Statt nach festen 12 Stunden läuft die Anmeldung erst nach 90 Tagen ohne Nutzung ab. Jedes Öffnen der App verlängert Sitzung und Cookie wieder auf 90 Tage (höchstens einmal am Tag). Der OSM-Zugangsschlüssel ist nicht mehr auf 12 Stunden begrenzt, bleibt aber an die Sitzung gebunden: Abmelden oder Ablauf löscht ihn. Wer bei der Umstellung angemeldet ist, meldet sich einmal neu an. Die Datenschutzerklärung ist angepasst.
 
 ### Fixed
 
+- Wiederherstellungs- und Info-Hinweise im echten OpenStreetMap-Betrieb nennen nicht mehr den „Testserver“ oder „Pilot“ (alle sechs Sprachen); die Neuanlage-Wiederherstellung prüft jetzt gezielt den Neuanlage-Schalter.
+- OSM-API-Aufrufe erhalten ein Standard-Timeout (15 s); abgebrochene `started`-Prüfdatum-Vorgänge verfallen sauber nach kurzer Lease statt das Limit zu blockieren, leere Changesets werden bei Konflikten/Lesefehlern wieder geschlossen, laufende unklare Vorgänge lassen sich auch bei ausgeschaltetem Schreibschalter weiter abgleichen, bestehende unvollständige `check_date`-Werte in OSM (z. B. `2024-05`) werden beim Bestätigen akzeptiert und numerische XML-Entities (z. B. `&#39;`) beim Neuanlage-Abgleich dekodiert.
 - Info-Dialog, Speicher-Protokoll und Neuanlage-Vorschau nennen im echten OpenStreetMap-Betrieb nicht mehr fälschlicherweise den „Testserver“ oder „Änderungen am echten OpenStreetMap sind nicht freigegeben“ (alle sechs Sprachen).
 - `biome.jsonc` an Biome 2.6.10 angepasst, sodass `npm run lint` ohne Schema-Hinweis durchläuft.
 - AED-Archiv wieder nutzbar: Die OpenFireMap-Pipeline meldet ihre Länderextrakte seit dem 28.11.2026 mit dem Status `local_source`. Suche und Live-Check kannten ihn nicht und hielten das ganze Archiv für veraltet (Testserver-Sitzungen ohne Archiv-Treffer, täglicher Live-Check rot). Der Status gilt jetzt als gültig; die Frische prüft weiter der Zeitstempel (höchstens 5 Tage), unbekannte Statuswerte gelten weiter als Ausfall.

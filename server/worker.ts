@@ -138,7 +138,40 @@ const worker = {
     if (pathname === "/api" || pathname.startsWith("/api/")) return jsonResponse({ error: "not_found" }, 404);
     return environment.ASSETS.fetch(request);
   },
+
+  /**
+   * Täglicher Cron-Aufräumlauf (wrangler.jsonc: triggers.crons).
+   * Löscht abgelaufene Einträge aus allen D1-Tabellen unabhängig von laufendem Nutzerverkehr, damit die in
+   * public/datenschutz.html zugesicherten Aufbewahrungsfristen zuverlässig eingehalten werden.
+   */
+  async scheduled(_controller: unknown, environment: WorkerEnvironment): Promise<void> {
+    if (!environment.DB) return;
+    await cleanupExpiredDatabaseRecords(environment.DB, Date.now());
+  },
 };
+
+const BUDGET_RETENTION_MS = 30 * 24 * 60 * 60 * 1_000;
+
+export async function cleanupExpiredDatabaseRecords(database: D1Database, now: number): Promise<void> {
+  await database.prepare("DELETE FROM osm_oauth_transactions WHERE expires_at <= ?").bind(now).run();
+  await database.prepare("DELETE FROM osm_development_write_operations WHERE expires_at <= ?").bind(now).run();
+  await database
+    .prepare(
+      `DELETE FROM osm_sessions
+       WHERE expires_at <= ?
+         AND session_hash NOT IN (
+           SELECT legacy_session_hash FROM osm_development_write_operations
+           WHERE legacy_session_hash IS NOT NULL AND expires_at > ?
+         )`,
+    )
+    .bind(now, now)
+    .run();
+  await database.prepare("DELETE FROM overpass_search_cooldowns WHERE next_allowed_at <= ?").bind(now).run();
+  await database
+    .prepare("DELETE FROM analysis_budget_reservations WHERE created_at < ?")
+    .bind(now - BUDGET_RETENTION_MS)
+    .run();
+}
 
 async function startOSMLogin(
   request: Request,

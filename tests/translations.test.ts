@@ -13,18 +13,21 @@ describe("first-version UI languages", () => {
     }
   });
 
-  it("distinguishes approved OSM test-server writes from production writes", () => {
+  it("keeps production copy free of test-server wording in all six languages", () => {
     const testServerLabels = {
-      de: "OSM-Testserver",
-      en: "OSM test server",
-      es: "servidor de pruebas de OSM",
-      fr: "serveur de test OSM",
-      ja: "OSMテストサーバー",
-      pl: "serwerze testowym OSM",
+      de: "Testserver",
+      en: "test server",
+      es: "servidor de pruebas",
+      fr: "serveur de test",
+      ja: "テストサーバー",
+      pl: "serwerze testowym",
     } as const;
 
     for (const language of Object.keys(testServerLabels) as Array<keyof typeof testServerLabels>) {
-      expect(translations[language].accountIdentityOnly).toContain(testServerLabels[language]);
+      const forbidden = testServerLabels[language].toLowerCase();
+      expect(translations[language].accountIdentityOnly.toLowerCase()).not.toContain(forbidden);
+      expect(flowTranslations[language].recoveryProductionWritesDisabled.toLowerCase()).not.toContain(forbidden);
+      expect(flowTranslations[language].recoveryProductionWrongAccount.toLowerCase()).not.toContain(forbidden);
     }
   });
 

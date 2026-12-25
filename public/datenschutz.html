@@ -74,8 +74,8 @@
           antippen, verkleinert Ihr Browser das Foto und entfernt alle eingebetteten Angaben (EXIF, GPS). Diese Kopie
           geht über den Server von AEDjaeger an OpenAI (OpenAI, L.L.C., USA), das prüft, ob ein AED zu sehen ist.
           Standort und OSM-Konto gehen nicht mit. AEDjaeger speichert weder das Foto noch die Antwort. Für die
-          Tageskostengrenze merkt sich der Server je Prüfung nur die OSM-Kennung Ihres Kontos, den Tag und einen
-          festen Kostenbetrag, höchstens 30 Tage lang. Nach den Angaben von OpenAI werden Daten aus der
+          Tageskostengrenze merkt sich der Server je Prüfung nur eine pseudonyme Kennung Ihres Kontos, den Tag und einen
+          festen Kostenbetrag, höchstens 30 Tage lang (automatisch täglich bereinigt). Nach den Angaben von OpenAI werden Daten aus der
           Programmierschnittstelle nicht zum Training verwendet und zur Missbrauchserkennung bis zu 30 Tage
           aufbewahrt. Rechtsgrundlage ist Ihre Einwilligung durch das Antippen (Art. 6 Abs. 1 lit. a DSGVO). Sie
           können darauf verzichten und selbst bestätigen, dass ein AED zu sehen ist.
@@ -112,7 +112,7 @@
         <ul>
           <li>ein Sitzungs-Cookie (<code>__Host-aedjaeger_osm_session</code>), das für die Anmeldung unbedingt nötig ist. Es gilt 90 Tage ab der letzten Nutzung der App; jede Nutzung verlängert es (höchstens einmal am Tag). Nach 90 Tagen ohne Nutzung müssen Sie sich neu anmelden;</li>
           <li>während der Anmeldung für höchstens 10 Minuten ein Cookie (<code>__Host-aedjaeger_osm_auth</code>) mit einem Prüfwert gegen Fälschungen;</li>
-          <li>in der Datenbank des Servers die OSM-Kennung Ihres Kontos und den Zugangsschlüssel von OpenStreetMap, verschlüsselt, solange die Sitzung besteht. Beim Abmelden oder wenn die Sitzung abläuft, wird beides gelöscht. Den Zugriff können Sie außerdem jederzeit in Ihren OpenStreetMap-Kontoeinstellungen bei den autorisierten Anwendungen widerrufen.</li>
+          <li>in der Datenbank des Servers die OSM-Kennung Ihres Kontos sowie den verschlüsselt gespeicherten Zugangsschlüssel von OpenStreetMap, solange die Sitzung besteht. Beim Abmelden oder im täglichen automatischen Löschlauf nach Ablauf der Sitzung wird beides gelöscht. Den Zugriff können Sie außerdem jederzeit in Ihren OpenStreetMap-Kontoeinstellungen bei den autorisierten Anwendungen widerrufen.</li>
         </ul>
         <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO und für die Cookies § 25 Abs. 2 Nr. 2 TDDDG.</p>
 
@@ -197,7 +197,7 @@
           browser reduces the photo and removes all embedded data (EXIF, GPS). This copy goes through the AEDjaeger
           server to OpenAI (OpenAI, L.L.C., USA), which checks whether an AED is visible. Location and OSM account
           are not sent. AEDjaeger stores neither the photo nor the answer. For the daily cost limit the server keeps,
-          per check, only your account's OSM identifier, the day and a fixed cost amount, for at most 30 days.
+          per check, only a pseudonymous identifier for your account, the day and a fixed cost amount, for at most 30 days (cleaned up automatically each day).
           According to OpenAI, data sent through its API is not used for training and is kept for up to 30 days for
           abuse monitoring. Legal basis: your consent by tapping (Art. 6(1)(a) GDPR). You can skip the check and
           confirm yourself that an AED is visible.
@@ -233,7 +233,7 @@
         <ul>
           <li>a session cookie (<code>__Host-aedjaeger_osm_session</code>), strictly necessary for signing in. It lasts 90 days from your last use of the app; each use extends it (at most once a day). After 90 days without use you need to sign in again;</li>
           <li>during sign-in, a cookie (<code>__Host-aedjaeger_osm_auth</code>) with a check value against forgery, for at most 10 minutes;</li>
-          <li>in the server database, your account's OSM identifier and the OpenStreetMap access key, encrypted, for as long as the session exists. Signing out or the session expiring deletes both. You can also revoke access at any time in your OpenStreetMap account settings under authorised applications.</li>
+          <li>in the server database, your account's OSM identifier and the encrypted OpenStreetMap access key, for as long as the session exists. Signing out or the daily automated cleanup after expiry deletes both. You can also revoke access at any time in your OpenStreetMap account settings under authorised applications.</li>
         </ul>
         <p>Legal basis: Art. 6(1)(b) GDPR and, for the cookies, § 25(2) no. 2 TDDDG.</p>
 
@@ -266,7 +266,7 @@
           authority is the Bavarian Data Protection Authority (BayLDA), Promenade 18, 91522 Ansbach, Germany.
         </p>
       </section>
-      <p class="legal-meta">Stand / As of: 28.11.2026</p>
+      <p class="legal-meta">Stand / As of: 25.12.2026</p>
     </main>
   </body>
 </html>

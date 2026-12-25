@@ -384,12 +384,28 @@ summary:focus-visible,
 }
 .candidate-item {
   display: grid;
-  gap: 3px;
+  gap: 8px;
   padding: 11px 12px;
   border: 1px solid #dce4dd;
   border-radius: 12px;
   background: #fff;
   font-size: 0.8125rem;
+}
+#photo-observed-on {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+}
+#photo-observed-on:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 .candidate-item span,
 .candidate-item a {

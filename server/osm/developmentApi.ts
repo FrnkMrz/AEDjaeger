@@ -68,6 +68,8 @@ type OSMApiRequestInput = {
   signal?: AbortSignal;
 };
 
+const OSM_API_DEFAULT_TIMEOUT_MS = 15_000;
+
 /** Ruft einen der festen API-Pfade am Testserver oder am echten OSM auf, mit Token, ohne Weiterleitungen. */
 export async function requestOSMApi(
   environment: unknown,
@@ -126,7 +128,8 @@ export async function requestOSMApi(
       headers,
       ...(input.body !== undefined ? { body: input.body } : {}),
       cache: "no-store",
-      signal: input.signal,
+      // Ohne Signal begrenzt ein Standard-Timeout hängende OSM-Antworten, damit Worker nicht offen stehen bleiben.
+      signal: input.signal ?? AbortSignal.timeout(OSM_API_DEFAULT_TIMEOUT_MS),
     },
     fetcher,
   );

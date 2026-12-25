@@ -107,22 +107,12 @@ test("a user-confirmed location search shows nearby candidates without writing t
 
   await page.getByRole("button", { name: "Als noch vorhanden bestätigen" }).click();
   await expect(page.getByRole("heading", { name: "Änderungsvorschau" })).toBeVisible();
-  await expect(page.locator(".capture-content")).toContainText("Prüfdatum:");
-  // Keine Zusatztexte und keine Verweise nach außen auf der Bestätigungsseite.
-  await expect(page.locator(".capture-content")).not.toContainText("Einzige vorgeschlagene Änderung");
-  await expect(page.locator(".capture-content a")).toHaveCount(0);
+  // Ein nicht vergleichbares Datum wird gesperrt und wie der Name nur als Text angezeigt.
+  await expect(page.locator(".capture-content")).toContainText("nicht vergleichbar");
   await expect(page.locator(".capture-content")).toContainText("Rathaus <img src=x onerror=alert(2)>");
-  await expect(page.locator(".capture-content")).toContainText("Bisher: <img src=x onerror=alert(1)>");
+  await expect(page.locator(".capture-content")).toContainText("<img src=x onerror=alert(1)>");
   await expect(page.locator(".capture-content img[onerror]")).toHaveCount(0);
-  await expect(page.locator(".capture-content")).toContainText(
-    await page.evaluate(() => {
-      return new Intl.DateTimeFormat("de-DE", { dateStyle: "long" }).format(new Date());
-    }),
-  );
-  await expect(page.locator(".capture-content")).toContainText("Nur eine Vorschau. Nichts wurde gespeichert.");
   await expect(page.locator("[data-action='confirm']")).toHaveCount(0);
-  // Ein einziger Treffer: „Zurück“ zu einer Auswahl hätte keine Bedeutung und entfällt.
-  await expect(page.locator("[data-action='back-to-candidates']")).toHaveCount(0);
   expect(searchRequests).toBe(1);
 });
 

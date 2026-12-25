@@ -4,6 +4,8 @@ import { findOSMOAuthToken } from "../storage/osmOAuthTokens";
 import {
   claimOSMDevelopmentUpload,
   failEmptyUncertainOSMDevelopmentWrite,
+  failStaleStartedOSMDevelopmentWrite,
+  findOSMDevelopmentWrite,
   hashOSMDevelopmentWriteOwner,
   hashOSMDevelopmentWriteValue,
   migrateLegacyOSMDevelopmentWriteOwner,
@@ -12,6 +14,7 @@ import {
   productionWriteLimitsFrom,
   type ProductionWriteLimitEnvironment,
   reserveOSMProductionWrite,
+  touchStartedOSMDevelopmentWrite,
   updateOSMDevelopmentWrite,
   type OSMDevelopmentWriteOperation,
 } from "../storage/osmDevelopmentWriteOperations";
@@ -29,6 +32,7 @@ import {
   readLimitedBody,
   readLimitedText,
 } from "../http/requestGuards";
+import { canReplaceCheckDate } from "../../src/domain/localDate";
 import { isAcceptableObservationDate } from "./observationDate";
 import { validateDetailTags, type DetailTags } from "../../src/contracts/aedDetails";
 import { isChangesetLocale, PRODUCTION_CHANGESET_COMMENTS } from "../../src/contracts/changesetComment";
@@ -147,8 +151,16 @@ async function handleCheckDate(
   const writesEnabled = production
     ? environment.OSM_PROD_WRITES_ENABLED === "true"
     : environment.OSM_DEV_WRITES_ENABLED === "true";
-  if (!writesEnabled || !environment.DB || !environment.OSM_OAUTH_ENCRYPTION_KEY) {
-    return jsonResponse({ error: production ? "production_write_unavailable" : "development_write_unavailable" }, 503);
+  const unavailableError = production ? "production_write_unavailable" : "development_write_unavailable";
+  if (!environment.DB || !environment.OSM_OAUTH_ENCRYPTION_KEY) {
+    return jsonResponse({ error: unavailableError }, 503);
+  }
+  // Ist der Schreibschalter aus, dürfen keine neuen Schreibvorgänge starten – aber bereits hochgeladene oder unklare
+  // Vorgänge dieses Kontos lassen sich weiter abgleichen (docs/produktion-osm.md).
+  if (!writesEnabled) {
+    const reconciled = await tryReconcileWhileDisabled(request, environment, dependencies);
+    if (reconciled) return reconciled;
+    return jsonResponse({ error: unavailableError }, 503);
   }
   if (request.headers.get("Content-Type")?.split(";", 1)[0]?.trim().toLowerCase() !== "application/json") {
     return jsonResponse({ error: "unsupported_media_type" }, 415);
@@ -274,6 +286,18 @@ async function handleCheckDate(
       if (!claimed) return jsonResponse({ status: "pending" }, 202);
       return uploadNodeChange(environment.DB, ownerHash, input, operation, token, dependencies);
     }
+    if (operation.state === "started") {
+      // Hängt ein Vorgang nach einem Worker-Abbruch vor dem Changeset-Start in `started`, läuft seine kurze Lease ab,
+      // damit er das Konto und den AED im Echtbetrieb nicht 90 Tage lang blockiert.
+      const currentTime = (dependencies.now ?? Date.now)();
+      try {
+        if (await failStaleStartedOSMDevelopmentWrite(environment.DB, ownerHash, input.operation_id, currentTime)) {
+          return jsonResponse({ error: "write_failed" }, 422);
+        }
+      } catch {
+        return jsonResponse({ error: "write_status_unavailable" }, 503);
+      }
+    }
     // A request that vanished during its initial read cannot be safely replayed
     // automatically; this prevents a late retry from opening a second changeset.
     return jsonResponse({ status: "pending" }, 202);
@@ -315,7 +339,7 @@ async function handleCheckDate(
     });
     return jsonResponse({ error: "version_conflict" }, 409);
   }
-  if (input.expected_check_date && input.expected_check_date > input.observed_on) {
+  if (!canReplaceCheckDate(input.expected_check_date, input.observed_on)) {
     await safelyUpdate(environment.DB, {
       ownerHash,
       operationId: input.operation_id,
@@ -344,6 +368,11 @@ async function handleCheckDate(
       now: (dependencies.now ?? Date.now)(),
     });
     return jsonResponse({ status: "complete", version: currentNode.version, already_current: true }, 200);
+  }
+
+  // Vor dem Öffnen des Changesets prüfen, ob der Vorgang nicht zwischenzeitlich als abgelaufen markiert wurde.
+  if (!(await safelyTouchStarted(environment.DB, ownerHash, input.operation_id, (dependencies.now ?? Date.now)()))) {
+    return jsonResponse({ error: "write_failed" }, 422);
   }
 
   let changesetId: string;
@@ -384,7 +413,8 @@ async function handleCheckDate(
       now: (dependencies.now ?? Date.now)(),
     });
   } catch {
-    // An empty changeset may remain open, but no map object has been sent.
+    // Das leere Changeset nach Möglichkeit sofort schließen, damit bei OSM kein offenes leeres Changeset zurückbleibt.
+    await safelyCloseChangeset(changesetId, token, dependencies);
     return jsonResponse({ error: "write_status_unavailable" }, 503);
   }
 
@@ -419,6 +449,7 @@ async function uploadNodeChange(
     );
   } catch (error) {
     const state = error instanceof VersionConflictError ? "conflict" : "failed";
+    await safelyCloseChangeset(operation.changeset_id, token, dependencies);
     await safelyUpdate(database, {
       ownerHash,
       operationId: input.operation_id,
@@ -436,6 +467,7 @@ async function uploadNodeChange(
     node.tags.emergency !== "defibrillator" ||
     detailsConflict(node, input)
   ) {
+    await safelyCloseChangeset(operation.changeset_id, token, dependencies);
     await safelyUpdate(database, {
       ownerHash,
       operationId: input.operation_id,
@@ -444,6 +476,19 @@ async function uploadNodeChange(
       now: (dependencies.now ?? Date.now)(),
     });
     return jsonResponse({ error: "version_conflict" }, 409);
+  }
+
+  // Wiederaufgenommene Vorgänge müssen dieselbe Datumsregel erfüllen wie neue Anfragen.
+  if (!canReplaceCheckDate(node.tags.check_date, input.observed_on)) {
+    await safelyCloseChangeset(operation.changeset_id, token, dependencies);
+    await safelyUpdate(database, {
+      ownerHash,
+      operationId: input.operation_id,
+      state: "conflict",
+      changesetId: operation.changeset_id,
+      now: (dependencies.now ?? Date.now)(),
+    });
+    return jsonResponse({ error: "newer_check_date_exists" }, 409);
   }
 
   // Alle bestehenden Tags bleiben; dazu kommen das Prüfdatum und (falls angefragt) die ergänzten Detailtags.
@@ -1003,7 +1048,7 @@ function parseRequest(bytes: Uint8Array, now: number): ConfirmedCheckDate {
     typeof value.target !== "string" ||
     !/^node\/[1-9]\d{0,15}$/u.test(value.target) ||
     (value.expected_version !== undefined && !isPositiveInteger(value.expected_version)) ||
-    !(value.expected_check_date === null || isCalendarDate(value.expected_check_date)) ||
+    !(value.expected_check_date === null || isExpectedCheckDate(value.expected_check_date)) ||
     (value.recovery_identity !== undefined &&
       (typeof value.recovery_identity !== "string" || !/^[a-f0-9]{64}$/u.test(value.recovery_identity))) ||
     !isAcceptableObservationDate(value.observed_on, now) ||
@@ -1062,10 +1107,90 @@ function isPositiveInteger(value: unknown): value is number {
   return typeof value === "number" && Number.isSafeInteger(value) && value > 0;
 }
 
-function isCalendarDate(value: unknown): value is string {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/u.test(value)) return false;
-  const date = new Date(`${value}T00:00:00.000Z`);
-  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+/**
+ * Bestehende `check_date`-Werte in OSM sind nicht immer striktes YYYY-MM-DD (z. B. `2024-05` oder `2024`).
+ * Der Server vergleicht den gesehenen Wert exakt gegen OSM und schreibt danach immer ein sauberes YYYY-MM-DD.
+ */
+function isExpectedCheckDate(value: unknown): value is string {
+  return typeof value === "string" && value.length > 0 && [...value].length <= 64 && !/[\x00-\x1f\x7f]/u.test(value);
+}
+
+async function tryReconcileWhileDisabled(
+  request: Request,
+  environment: DevelopmentWriteEnvironment,
+  dependencies: Dependencies,
+): Promise<Response | null> {
+  if (!environment.DB || !environment.OSM_OAUTH_ENCRYPTION_KEY) return null;
+  if (request.headers.get("Content-Type")?.split(";", 1)[0]?.trim().toLowerCase() !== "application/json") return null;
+  const sessionToken = readOSMSessionCookie(request.headers.get("Cookie"));
+  if (!sessionToken) return null;
+  const now = (dependencies.now ?? Date.now)();
+  let session: { subject: string; environment: "production" | "development" } | null;
+  try {
+    session = await findOSMSession(environment.DB, sessionToken, now, dependencies.crypto);
+  } catch {
+    return null;
+  }
+  if (session?.environment !== osmEnvironmentOf(dependencies)) return null;
+  let input: ConfirmedCheckDate;
+  let ownerHash: string;
+  try {
+    ownerHash = await hashOSMDevelopmentWriteOwner(session, environment.OSM_OAUTH_ENCRYPTION_KEY, dependencies.crypto);
+    input = parseRequest(await readLimitedBody(request, MAX_BODY_BYTES), now);
+  } catch {
+    return null;
+  }
+  if (input.recovery_identity && input.recovery_identity !== ownerHash) return null;
+  input.recovery_identity = ownerHash;
+  let token: string;
+  let requestHash: string;
+  try {
+    const key = await importOAuthEncryptionKey(environment.OSM_OAUTH_ENCRYPTION_KEY);
+    const storedToken = await findOSMOAuthToken(environment.DB, sessionToken, now, key, dependencies.crypto);
+    if (!storedToken) return null;
+    token = storedToken;
+    requestHash = await hashOSMDevelopmentWriteValue(
+      JSON.stringify({ ...input, recovery_identity: undefined }),
+      dependencies.crypto,
+    );
+    const legacySessionHash = await hashOSMDevelopmentWriteValue(sessionToken, dependencies.crypto);
+    await migrateLegacyOSMDevelopmentWriteOwner(environment.DB, legacySessionHash, ownerHash);
+  } catch {
+    return null;
+  }
+  const operation = await findOSMDevelopmentWrite(environment.DB, ownerHash, input.operation_id, now);
+  if (!operation || operation.request_hash !== requestHash) return null;
+  if (operation.state === "complete") return completeResponse(operation);
+  if (operation.state === "conflict") return jsonResponse({ error: "version_conflict" }, 409);
+  if (operation.state === "failed") return jsonResponse({ error: "write_failed" }, 502);
+  if (operation.state === "uploaded") {
+    return finishChangeset(environment.DB, ownerHash, input.operation_id, operation, token, dependencies);
+  }
+  if (operation.state === "uploading" || operation.state === "uncertain") {
+    return reconcileUncertainWrite(environment.DB, ownerHash, input, operation, token, dependencies);
+  }
+  return null;
+}
+
+async function safelyTouchStarted(
+  database: D1Database,
+  ownerHash: string,
+  operationId: string,
+  now: number,
+): Promise<boolean> {
+  try {
+    return await touchStartedOSMDevelopmentWrite(database, ownerHash, operationId, now);
+  } catch {
+    return false;
+  }
+}
+
+async function safelyCloseChangeset(changesetId: string, token: string, dependencies: Dependencies): Promise<void> {
+  try {
+    await closeChangeset(token, changesetId, dependencies.fetch ?? fetch, osmEnvironmentOf(dependencies));
+  } catch {
+    /* Best-effort: Ein bereits gescheiterter oder abgebrochener Vorgang bleibt sicher markiert. */
+  }
 }
 
 async function safelyClaimUpload(

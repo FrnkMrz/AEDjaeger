@@ -151,6 +151,52 @@ class MemoryD1 implements D1Database {
           });
           return { success: true, meta: { changes: 1 } };
         }
+        if (sql.includes("SET updated_at = ?") && sql.includes("state = 'started'")) {
+          const [updated, hash, id, time] = params as [number, string, string, number];
+          const row = this.operations.get(`${hash}:${id}`);
+          if (row?.state !== "started" || row.changeset_id !== null || row.expires_at <= time)
+            return { success: true, meta: { changes: 0 } };
+          row.updated_at = updated;
+          return { success: true, meta: { changes: 1 } };
+        }
+        if (sql.includes("SET state = 'failed'") && sql.includes("updated_at <= ?")) {
+          const [updated, hash, id, staleBefore, time] = params as [number, string, string, number, number];
+          const row = this.operations.get(`${hash}:${id}`);
+          if (
+            row?.state !== "started" ||
+            row.changeset_id !== null ||
+            row.updated_at > staleBefore ||
+            row.expires_at <= time
+          ) {
+            return { success: true, meta: { changes: 0 } };
+          }
+          row.state = "failed";
+          row.updated_at = updated;
+          return { success: true, meta: { changes: 1 } };
+        }
+        if (sql.includes("SET updated_at = ?") && sql.includes("state = 'started'")) {
+          const [updated, hash, id, time] = params as [number, string, string, number];
+          const row = this.operations.get(`${hash}:${id}`);
+          if (row?.state !== "started" || row.changeset_id !== null || row.expires_at <= time)
+            return { success: true, meta: { changes: 0 } };
+          row.updated_at = updated;
+          return { success: true, meta: { changes: 1 } };
+        }
+        if (sql.includes("SET state = 'failed'") && sql.includes("updated_at <= ?")) {
+          const [updated, hash, id, staleBefore, time] = params as [number, string, string, number, number];
+          const row = this.operations.get(`${hash}:${id}`);
+          if (
+            row?.state !== "started" ||
+            row.changeset_id !== null ||
+            row.updated_at > staleBefore ||
+            row.expires_at <= time
+          ) {
+            return { success: true, meta: { changes: 0 } };
+          }
+          row.state = "failed";
+          row.updated_at = updated;
+          return { success: true, meta: { changes: 1 } };
+        }
         if (sql.includes("SET state = 'uploading'")) {
           const [_updated, hash, id, time] = params as [number, string, string, number];
           const row = this.operations.get(`${hash}:${id}`);
@@ -278,6 +324,29 @@ class MemoryD1 implements D1Database {
         updated_at: _updated,
         expires_at: expires,
       });
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (sql.includes("SET updated_at = ?") && sql.includes("state = 'started'")) {
+      const [updated, hash, id, time] = params as [number, string, string, number];
+      const row = this.operations.get(`${hash}:${id}`);
+      if (row?.state !== "started" || row.changeset_id !== null || row.expires_at <= time)
+        return { success: true, meta: { changes: 0 } };
+      row.updated_at = updated;
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (sql.includes("SET state = 'failed'") && sql.includes("updated_at <= ?")) {
+      const [updated, hash, id, staleBefore, time] = params as [number, string, string, number, number];
+      const row = this.operations.get(`${hash}:${id}`);
+      if (
+        row?.state !== "started" ||
+        row.changeset_id !== null ||
+        row.updated_at > staleBefore ||
+        row.expires_at <= time
+      ) {
+        return { success: true, meta: { changes: 0 } };
+      }
+      row.state = "failed";
+      row.updated_at = updated;
       return { success: true, meta: { changes: 1 } };
     }
     if (sql.includes("SET state = 'uploading'")) {
@@ -1327,5 +1396,117 @@ describe("OSM development writer: correcting existing details", () => {
     );
     expect(changed.status).toBe(409);
     expect(await changed.json()).toEqual({ error: "operation_id_conflict" });
+  });
+
+  it("accepts non-ISO existing check_date values from OSM and writes a clean YYYY-MM-DD", async () => {
+    const DB = await setupDatabase();
+    const api = makeStatefulFetch({ tags: { check_date: "2024-05" } });
+    const response = await handleDevelopmentCheckDate(
+      makeRequest({ ...requestBody, expected_check_date: "2024-05" }),
+      { ...correctionEnvironment, DB },
+      { now: () => now, fetch: api.fetcher },
+    );
+    expect(response.status).toBe(200);
+    expect(api.state.tags.check_date).toBe("2026-10-24");
+  });
+
+  it("reconciles an existing uncertain operation even after the write switch is disabled", async () => {
+    const DB = await setupDatabase();
+    const api = makeStatefulFetch({ loseUploadResponse: true });
+    const dependencies = { now: () => now, fetch: api.fetcher };
+    expect(
+      (await handleDevelopmentCheckDate(makeRequest(), { ...correctionEnvironment, DB }, dependencies)).status,
+    ).toBe(202);
+    const retryWhileDisabled = await handleDevelopmentCheckDate(
+      makeRequest(),
+      { ...correctionEnvironment, OSM_DEV_WRITES_ENABLED: "false", DB },
+      dependencies,
+    );
+    expect(retryWhileDisabled.status).toBe(200);
+    expect(await retryWhileDisabled.json()).toMatchObject({ status: "complete", version: 4 });
+  });
+
+  it.each([
+    ["2025-05", "2024-10-24"],
+    ["2025-05", "2025-05-15"],
+    ["2025", "2025-11-30"],
+    ["unbekannt", "2026-10-24"],
+  ])("rejects unsafe existing date %s before writing %s", async (existing, observed) => {
+    const DB = await setupDatabase();
+    const api = makeStatefulFetch({ tags: { check_date: existing } });
+    const response = await handleDevelopmentCheckDate(
+      makeRequest({ ...requestBody, expected_check_date: existing, observed_on: observed }),
+      { ...correctionEnvironment, DB },
+      { now: () => now, fetch: api.fetcher },
+    );
+    expect(response.status).toBe(409);
+    expect(await response.json()).toEqual({ error: "newer_check_date_exists" });
+    expect(api.calls.some((call) => call.url.endsWith("/changeset/create"))).toBe(false);
+  });
+
+  it.each(["read failure", "version conflict", "unsafe date"])(
+    "closes an empty changeset after a resumed operation encounters %s",
+    async (scenario) => {
+      const DB = await setupDatabase();
+      const body =
+        scenario === "unsafe date"
+          ? { ...requestBody, expected_check_date: "2026-10", observed_on: "2026-10-24" }
+          : requestBody;
+      const ownerHash = requestBody.recovery_identity;
+      const requestHash = await hashOSMDevelopmentWriteValue(JSON.stringify({ ...body, recovery_identity: undefined }));
+      DB.operations.set(`${ownerHash}:${operationId}`, {
+        owner_hash: ownerHash,
+        operation_id: operationId,
+        request_hash: requestHash,
+        state: "changeset-created",
+        changeset_id: "77",
+        result_version: null,
+        result_node_id: null,
+        updated_at: now,
+        expires_at: now + 60 * 60 * 1_000,
+      });
+      const api = makeStatefulFetch({ tags: { check_date: body.expected_check_date } });
+      const fetcher: typeof fetch = async (input, init) => {
+        if (String(input).endsWith("/api/0.6/node/42.json")) {
+          if (scenario === "read failure") return new Response("error", { status: 503 });
+          if (scenario === "version conflict") api.state.version = 4;
+        }
+        return api.fetcher(input, init);
+      };
+      const response = await handleDevelopmentCheckDate(
+        makeRequest(body),
+        { ...environment, DB },
+        { now: () => now, fetch: fetcher },
+      );
+      expect(response.status).toBe(scenario === "read failure" ? 502 : 409);
+      expect(api.calls.some((call) => call.url.endsWith("/changeset/77/close"))).toBe(true);
+      expect(api.calls.some((call) => call.url.endsWith("/upload"))).toBe(false);
+    },
+  );
+
+  it("retires a stale started check-date operation after its lease expires", async () => {
+    const DB = await setupDatabase();
+    const ownerHash = requestBody.recovery_identity;
+    const requestHash = await hashOSMDevelopmentWriteValue(
+      JSON.stringify({ ...requestBody, recovery_identity: undefined }),
+    );
+    DB.operations.set(`${ownerHash}:${operationId}`, {
+      owner_hash: ownerHash,
+      operation_id: operationId,
+      request_hash: requestHash,
+      state: "started",
+      changeset_id: null,
+      result_version: null,
+      result_node_id: null,
+      updated_at: now - 5 * 60 * 1_000,
+      expires_at: now + 60 * 60 * 1_000,
+    });
+    const response = await handleDevelopmentCheckDate(
+      makeRequest(),
+      { ...correctionEnvironment, DB },
+      { now: () => now, fetch: async () => new Response("unexpected", { status: 500 }) },
+    );
+    expect(response.status).toBe(422);
+    expect(await response.json()).toEqual({ error: "write_failed" });
   });
 });

@@ -2,7 +2,7 @@
 
 Sammlung von Informationen, Links und Ideen für eine sehr einfache mobile App, mit der Menschen Defibrillatoren (AEDs) in OpenStreetMap erfassen und bestehende Einträge verbessern können.
 
-**Stand:** 28. November 2026 · **Version:** 0.3.0 (Pre-release `v0.3.0`) · **Adresse:** [aedjaeger.de](https://aedjaeger.de) · **Phase:** Pilot mit Fotoablauf, AED-Suche, Detailweg und Schreiben in das echte OpenStreetMap · **Sprache:** Deutsch
+**Stand:** 25. Dezember 2026 · **Version:** 26.12.0 · **Adresse:** [aedjaeger.de](https://aedjaeger.de) · **Lizenz:** MIT · **Sprache:** Deutsch
 
 Der maßgebliche Projekt- und Abnahmestatus mit der aktuellen Reihenfolge offener Aufgaben steht in [Entscheidungen und nächste Schritte](docs/offene-fragen.md).
 
@@ -29,7 +29,7 @@ Absolute Einfachheit ist das oberste Ziel. Die Person bestätigt selbst, dass AE
 
 ## Technische Richtung
 
-PWA mit kleinem Serverdienst; Code auf GitHub, gemeinsames Hosting von Oberfläche und API auf Cloudflare Workers mit Static Assets. Das Foto samt EXIF bleibt auf dem Gerät. Nur wenn der Betreiber die optionale Fotoprüfung für ein Konto freigibt, sendet die App das Foto nach ausdrücklichem Tippen verkleinert und ohne EXIF/GPS an OpenAI; Standort und Konto gehen nicht mit. Die Umgebungssuche liest die AED-Ebene direkt aus dem bestehenden OpenFireMap-PMTiles-Archiv und fragt nur die Kacheln am bestätigten Foto-Standort ab. Overpass ist kein Laufzeitbestandteil. AEDjaeger liest die Datei nur; es startet oder betreibt keine Datenpipeline. Die Implementierung und Prüfgrenzen stehen in [OSM-Datenzugriff](docs/osm.md) und [Architektur](docs/architektur.md).
+PWA mit kleinem Serverdienst; Code auf GitHub, gemeinsames Hosting von Oberfläche und API auf Cloudflare Workers mit Static Assets unter `https://aedjaeger.de`. Das Foto samt EXIF bleibt auf dem Gerät. Nur wenn der Betreiber die optionale Fotoprüfung für ein Konto freigibt, sendet die App das Foto nach ausdrücklichem Tippen verkleinert und ohne EXIF/GPS an OpenAI; Standort und Konto gehen nicht mit. Für die Umgebungssuche im echten OpenStreetMap fragt der Server frisch die öffentliche OSM-API (`/api/0.6/map.json`, weltweit) ab; in DACH dient das OpenFireMap-PMTiles-Archiv als lesender Rückfall (und als Quelle im Testserver-Modus). Overpass ist kein Laufzeitbestandteil. Details stehen in [OSM-Datenzugriff](docs/osm.md), [Echtes OpenStreetMap](docs/produktion-osm.md) und [Architektur](docs/architektur.md).
 
 ## Sprachen und Gamification
 
@@ -43,8 +43,8 @@ Hydrantenjäger besitzt bereits einen AED-Erfassungsablauf. Das ist ein konkrete
 
 Neue Quellen mit URL, Abrufdatum, kurzer Einordnung und offenen Fragen ergänzen. Belegte Funktionen, eigene Vorschläge und noch ungeprüfte Annahmen unterscheiden. Entscheidungen erst dann als beschlossen kennzeichnen, wenn sie tatsächlich getroffen wurden.
 
-Das Repository ist öffentlich. Der Produktname steht auf **AEDjaeger** fest; die Lizenz ist noch offen.
+Das Repository ist öffentlich und steht unter der [MIT-Lizenz](LICENSE). Der Produktname steht auf **AEDjaeger** fest.
 
-## Lokaler Prototyp
+## Lokale Entwicklung und Tests
 
-Voraussetzung: Node.js und npm. Unterstützt werden Node.js `^22.12.0 || ^24.0.0 || >=26.0.0`, wie in `package.json` eingetragen. Mit `npm install` und `npm run dev` lässt sich der Prototyp lokal starten. `npm test` prüft die Fachlogik; `npm run build` prüft Typen und erstellt die PWA. Für die mobile Browserprüfung einmalig `npx playwright install chromium` ausführen, danach `npm run test:e2e`. Die End-to-End-Prüfung startet die gebaute Vorschau selbst und prüft den Ablauf auf einem emulierten schmalen Android-Bildschirm, sechs Info-Übersetzungen und den Offline-Cache für App-Shell und gebündelte Dateien. Sie ersetzt keine Kamera- oder Berechtigungsprüfung am echten Handy. Die frühere Simulation „Vorschau testen“ gibt es nicht mehr; der Ablauf läuft nur noch echt (Schreiben nur auf dem OSM-Testserver und nur mit dem Betreiber-Schalter). Der lesende Live-Check des AED-Archivs startet mit `npm run check:live-search` (optional `-- --lat 49.4456 --lon 11.0825`). Er lief am 10.11.2026 erfolgreich (nur Standardkoordinate); er gehört nicht zu `npm test` und verändert nichts. Details: [Pilot-Abnahme](docs/pilot-abnahme.md).
+Voraussetzung: Node.js und npm. Unterstützt werden Node.js `^22.12.0 || ^24.0.0 || >=26.0.0`, wie in `package.json` eingetragen. Mit `npm install` und `npm run dev` lässt sich die Oberfläche lokal starten. `npm run format:check`, `npm run lint`, `npm test` und `npm run build` prüfen Formatierung, Lint, Fachlogik, Typen und PWA-Build; `npm run worker:check` und `npm run test:worker-http` prüfen den Cloudflare Worker. Für die mobile Browserprüfung einmalig `npx playwright install chromium` ausführen, danach `npm run test:e2e`. Der lesende Live-Check des AED-Archivs startet mit `npm run check:live-search` (optional `-- --lat 49.4456 --lon 11.0825`) und läuft zusätzlich täglich in GitHub Actions. Normale Tests schreiben niemals ins echte OpenStreetMap. Details: [Pilot-Abnahme](docs/pilot-abnahme.md) und [Betriebshandbuch](docs/betrieb.md).

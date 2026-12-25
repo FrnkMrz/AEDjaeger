@@ -70,9 +70,20 @@ export function renderPreviewState(context: PreviewContext): string {
       const createWritesHere = productionTarget
         ? productionNewAedsAvailable
         : developmentSession && developmentWriteAvailable;
+      const createIsProduction = !developmentSession;
       const blockedRecovery =
         state.writeStatus === "uncertain" && (isRecoveryOwnerMismatch() || !createWritesHere)
-          ? `<p class="simulation-note" role="status">${tv(isRecoveryOwnerMismatch() ? "recoveryWrongAccount" : productionTarget || developmentSession ? "recoveryWritesDisabled" : "recoveryNeedSignIn")}</p>`
+          ? `<p class="simulation-note" role="status">${tv(
+              isRecoveryOwnerMismatch()
+                ? createIsProduction
+                  ? "recoveryProductionWrongAccount"
+                  : "recoveryWrongAccount"
+                : createIsProduction
+                  ? "recoveryProductionWritesDisabled"
+                  : developmentSession
+                    ? "recoveryWritesDisabled"
+                    : "recoveryNeedSignIn",
+            )}</p>`
           : "";
       const writeStatus = state.writeStatus
         ? `<p role="status" class="simulation-note ${state.writeStatus === "complete" ? "save-status-success" : ""}">${statusCopy}</p>${blockedRecovery}`
@@ -177,9 +188,20 @@ export function renderPreviewState(context: PreviewContext): string {
         state.writeStatus === "complete" ? completeText : state.writeStatus ? tv(statusKeys[state.writeStatus]) : "";
       const writesHere =
         statusKeys === productionWriteStatusKeys ? productionWriteAvailable : developmentWriteAvailable;
+      const writeIsProduction = !developmentSession;
       const blockedRecovery =
         state.writeStatus === "uncertain" && (isRecoveryOwnerMismatch() || !writesHere)
-          ? `<p class="simulation-note" role="status">${tv(isRecoveryOwnerMismatch() ? "recoveryWrongAccount" : statusKeys === productionWriteStatusKeys || developmentSession ? "recoveryWritesDisabled" : "recoveryNeedSignIn")}</p>`
+          ? `<p class="simulation-note" role="status">${tv(
+              isRecoveryOwnerMismatch()
+                ? writeIsProduction
+                  ? "recoveryProductionWrongAccount"
+                  : "recoveryWrongAccount"
+                : writeIsProduction
+                  ? "recoveryProductionWritesDisabled"
+                  : developmentSession
+                    ? "recoveryWritesDisabled"
+                    : "recoveryNeedSignIn",
+            )}</p>`
           : "";
       const writeStatus = state.writeStatus
         ? `<p role="status" class="simulation-note ${state.writeStatus === "complete" ? "save-status-success" : ""}">${statusText}</p>${blockedRecovery}`

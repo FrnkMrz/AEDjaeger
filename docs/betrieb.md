@@ -13,7 +13,12 @@ Die in `server/worker.ts` verwendeten Einstellungen sind:
 
 | Einstellung | Art | Zweck |
 | --- | --- | --- |
-| `OSM_CLIENT_ID`, `OSM_REDIRECT_URI` | Variable | OSM-Anmeldung |
+| `OSM_PROD_LOGIN_ENABLED`, `OSM_CLIENT_ID`, `OSM_REDIRECT_URI` | Variable | Anmeldung am echten OpenStreetMap (`openid write_api`) |
+| `OSM_CLIENT_SECRET` | Secret | vertraulicher OAuth-Schlüssel für die Anmeldung am echten OpenStreetMap |
+| `OSM_PROD_WRITES_ENABLED` | Variable | Hauptschalter für Schreiben in das echte OpenStreetMap (Standard: aus) |
+| `OSM_PROD_NEW_AEDS_ENABLED` | Variable | erlaubt Neuanlagen im echten OpenStreetMap (zusätzlich zu `OSM_PROD_WRITES_ENABLED`) |
+| `OSM_PROD_DETAIL_CORRECTIONS_ENABLED` | Variable | erlaubt Korrekturen bestehender Werte im echten OpenStreetMap (zusätzlich zu `OSM_PROD_WRITES_ENABLED`) |
+| `OSM_PROD_DAILY_WRITE_LIMIT`, `OSM_PROD_AED_WRITE_LIMIT` | Variable | einstellbare Grenzen je Konto/UTC-Tag (Standard 20, max. 500) und je AED/24 h (Standard 5, max. 50) |
 | `OSM_DEV_LOGIN_ENABLED`, `OSM_DEV_CLIENT_ID`, `OSM_DEV_REDIRECT_URI` | Variable | optionale OSM-Testanmeldung. Seit dem 29.11.2026 ist der Knopf in der App trotzdem versteckt und erscheint nur auf Geräten, die einmal `https://aedjaeger.de/?testserver` aufgerufen haben (`?testserver=aus` blendet ihn wieder aus). Ohne `OSM_DEV_LOGIN_ENABLED=true` bleibt er immer verborgen. Ausnahmen: ein offener Testserver-Vorgang oder abgeschaltete Anmeldung am echten OSM. Das ist nur ein Verstecken, kein Zugriffsschutz |
 | `OSM_DEV_CLIENT_SECRET` | Secret | OSM-Testanmeldung |
 | `OSM_OAUTH_ENCRYPTION_KEY` | Secret | verschlüsselte OSM-Token in D1 |
@@ -26,7 +31,7 @@ Die in `server/worker.ts` verwendeten Einstellungen sind:
 
 ## Datenbankmigrationen
 
-SQL-Änderungen liegen dauerhaft unter `migrations/`; bereits angewendete Dateien werden weder umbenannt noch entfernt. Neue Dateien erhalten den nächsten freien Namen mit vierstelliger Nummer und beschreibendem Suffix, zum Beispiel `0014_add_example.sql` nach der geplanten Migration `0013_restore_legacy_search_cooldown.sql`.
+SQL-Änderungen liegen dauerhaft unter `migrations/`; bereits angewendete Dateien werden weder umbenannt noch entfernt. Neue Dateien erhalten den nächsten freien Namen mit vierstelliger Nummer und beschreibendem Suffix (aktuell bis `0015_add_cleanup_indexes.sql`). Ein täglicher Cloudflare-Cron-Trigger (`17 3 * * *` in `wrangler.jsonc`) bereinigt abgelaufene Datensätze automatisch über `scheduled()` in `server/worker.ts`.
 
 Vor jeder Worker-Bereitstellung fragt CI ausschließlich `d1_migrations` ab und vergleicht die Einträge mit den Dateien im Repository. Das SQL ist ein `SELECT`; der Deploy wendet keine Migration an. Eine fehlende, zusätzliche oder nicht lesbare Migration stoppt den Deploy. Damit bleibt der Worker auf dem bisherigen Stand, bis der Projektinhaber die Änderung geprüft und manuell angewendet hat.
 

@@ -1,7 +1,8 @@
 {
   "name": "aedjaeger",
   "private": true,
-  "version": "0.3.0",
+  "version": "26.12.0",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
