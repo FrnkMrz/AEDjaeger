@@ -257,7 +257,7 @@ ${alternates}
         <div class="guide-card guide-split">
           <div class="guide-body">
             <p>${escapeHtml(data.details.body)}</p>
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0">
               <table>
                 <thead>
                   <tr>
