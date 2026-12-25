@@ -534,7 +534,8 @@ function openAccountFromLamp(): void {
  * Lässt sich keine Zeit ableiten, steht nur die Revision da.
  */
 function buildVersionText(): string {
-  const text = tv("buildVersion", { revision: __AEDJAEGER_BUILD_REVISION__ });
+  const versionLabel = `${__AEDJAEGER_APP_VERSION__} (${__AEDJAEGER_BUILD_REVISION__})`;
+  const text = tv("buildVersion", { revision: versionLabel });
   const time = formatBuildTime(__AEDJAEGER_BUILD_REVISION__, language);
   return time ? `${text} · ${time}` : text;
 }

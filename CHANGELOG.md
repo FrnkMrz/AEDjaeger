@@ -1,11 +1,17 @@
 # Changelog
 
-Alle relevanten Änderungen an AEDjaeger werden hier nachvollziehbar festgehalten. Das Format folgt den Grundideen von [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) und verwendet Versionen im Format `MAJOR.MINOR.PATCH`.
+Alle relevanten Änderungen an AEDjaeger werden hier nachvollziehbar festgehalten. Das Format folgt den Grundideen von [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) und verwendet ab `26.12.0` Kalenderversionen im Format `JJ.M.PATCH` (wie bei OpenFireMap, ohne führende Null im Monat).
 
 ## [Unreleased]
 
+## [26.12.0] - 2026-12-25
+
+> Erstes öffentliches Release unter `https://aedjaeger.de` (MIT-Lizenz, `workers.dev` abgeschaltet, täglicher Cron-Löschlauf, D1-Indizes, gehärtetes OSM-Schreiben, bereinigte Oberfläche und Dokumentation).
+
 ### Added
 
+- MIT-Lizenz (`LICENSE` und `package.json`, wie bei OpenFireMap).
+- Anzeige der Release-Version (`26.12.0`) zusätzlich zur Build-Revision in Fußzeile und Info-Dialog.
 - Täglicher Cloudflare-Cron-Aufräumlauf (`scheduled` um 03:17 UTC) löscht abgelaufene Sitzungen, OAuth-Vorgänge, Cooldowns, Analyse-Budgets und Schreibvorgänge unabhängig von laufendem Verkehr; neue additive D1-Migration `0015_add_cleanup_indexes.sql` verhindert Full-Table-Scans bei Login, Suche und Bereinigung.
 - Impressum (`/impressum`) und Datenschutzerklärung (`/datenschutz`) auf Deutsch und Englisch, erreichbar im Info-Dialog unter „Rechtliches“ (in allen sechs Sprachen beschriftet; außer auf Deutsch führen die Links zur englischen Fassung). Anbieterangaben wie bei OpenFireMap. Statische Seiten ohne Skript und ohne fremde Server.
 - Grenzen am echten OSM einstellbar: Die Worker-Variablen `OSM_PROD_DAILY_WRITE_LIMIT` (Schreibvorgänge je Konto und UTC-Tag, Standard 20, erlaubt 1 bis 500) und `OSM_PROD_AED_WRITE_LIMIT` (Änderungen je AED in 24 Stunden, Standard 5, erlaubt 1 bis 50) wirken ohne Deploy. Leere, ungültige oder zu große Werte gelten als Standard. Erreicht jemand eine Grenze, nennt die App die eingestellten Zahlen in allen sechs Sprachen.
