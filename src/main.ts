@@ -317,7 +317,11 @@ function parseDevelopmentWriteRequest(raw: string, legacyCheck = false): Develop
       /^node\/[1-9]\d{0,15}$/u.test(value.target) &&
       (value.expectedVersion === undefined ||
         (Number.isSafeInteger(value.expectedVersion) && (value.expectedVersion as number) > 0)) &&
-      (value.expectedCheckDate === null || isCalendarDate(value.expectedCheckDate)) &&
+      (value.expectedCheckDate === null ||
+        (typeof value.expectedCheckDate === "string" &&
+          value.expectedCheckDate.length > 0 &&
+          [...value.expectedCheckDate].length <= 64 &&
+          !/[\x00-\x1f\x7f]/u.test(value.expectedCheckDate))) &&
       (value.environment === undefined || value.environment === "production") &&
       (value.locale === undefined || isChangesetLocale(value.locale)) &&
       // Echtes OSM: Prüfdatum, Ergänzungen und Korrekturen (Q3, Q4, Q6) mit denselben Prüfungen wie beim Testserver.

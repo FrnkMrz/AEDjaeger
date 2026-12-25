@@ -324,6 +324,21 @@ export async function releaseUnchangedOSMProductionWrite(
   if (!result.success) throw new Error("D1 delete failed");
 }
 
+/** Liest einen bestehenden Vorgang, ohne ihn anzulegen oder gegen Limits zu zählen (z. B. Statusprüfung bei Abschalter). */
+export async function findOSMDevelopmentWrite(
+  database: D1Database,
+  ownerHash: string,
+  operationId: string,
+  now: number,
+): Promise<OSMDevelopmentWriteOperation | null> {
+  if (!isSha256(ownerHash) || !isUuid(operationId) || !isTimestamp(now)) return null;
+  try {
+    return await readOperation(database, ownerHash, operationId, now);
+  } catch {
+    return null;
+  }
+}
+
 /** Liest einen Vorgang und prüft jede Spalte, bevor ihr Inhalt verwendet wird. */
 async function readOperation(
   database: D1Database,

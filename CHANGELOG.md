@@ -17,6 +17,8 @@ Alle relevanten Änderungen an AEDjaeger werden hier nachvollziehbar festgehalte
 
 ### Fixed
 
+- Wiederherstellungs- und Info-Hinweise im echten OpenStreetMap-Betrieb nennen nicht mehr den „Testserver“ oder „Pilot“ (alle sechs Sprachen); die Neuanlage-Wiederherstellung prüft jetzt gezielt den Neuanlage-Schalter.
+- OSM-API-Aufrufe erhalten ein Standard-Timeout (15 s); abgebrochene `started`-Prüfdatum-Vorgänge verfallen sauber nach kurzer Lease statt das Limit zu blockieren, leere Changesets werden bei Konflikten/Lesefehlern wieder geschlossen, laufende unklare Vorgänge lassen sich auch bei ausgeschaltetem Schreibschalter weiter abgleichen, bestehende unvollständige `check_date`-Werte in OSM (z. B. `2024-05`) werden beim Bestätigen akzeptiert und numerische XML-Entities (z. B. `&#39;`) beim Neuanlage-Abgleich dekodiert.
 - Info-Dialog, Speicher-Protokoll und Neuanlage-Vorschau nennen im echten OpenStreetMap-Betrieb nicht mehr fälschlicherweise den „Testserver“ oder „Änderungen am echten OpenStreetMap sind nicht freigegeben“ (alle sechs Sprachen).
 - `biome.jsonc` an Biome 2.6.10 angepasst, sodass `npm run lint` ohne Schema-Hinweis durchläuft.
 - AED-Archiv wieder nutzbar: Die OpenFireMap-Pipeline meldet ihre Länderextrakte seit dem 28.11.2026 mit dem Status `local_source`. Suche und Live-Check kannten ihn nicht und hielten das ganze Archiv für veraltet (Testserver-Sitzungen ohne Archiv-Treffer, täglicher Live-Check rot). Der Status gilt jetzt als gültig; die Frische prüft weiter der Zeitstempel (höchstens 5 Tage), unbekannte Statuswerte gelten weiter als Ausfall.

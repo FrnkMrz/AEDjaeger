@@ -48,7 +48,7 @@ export const translations = {
     accountSignOut: "Abmelden",
     accountProductionNotice: "Änderungen werden nach deiner Bestätigung unter deinem OpenStreetMap-Konto gespeichert.",
     accountIdentityOnly:
-      "Im Pilot sind Schreibvorgänge nur für freigegebene Tests mit dem OSM-Testserver möglich. Änderungen am echten OpenStreetMap sind nicht freigegeben.",
+      "Schreiben in OpenStreetMap ist im Moment abgeschaltet. Du kannst AEDs suchen und ansehen, aber nichts speichern.",
     accountDevSignIn: "Mit OSM-Testserver anmelden",
     accountDevNotice: "Nur für Tests: Änderungen betreffen ausschließlich die OSM-Entwicklungsumgebung.",
     accountDevSignedIn: "Mit OSM-Testserver verbunden",
@@ -103,7 +103,7 @@ export const translations = {
     accountSignOut: "Sign out",
     accountProductionNotice: "Confirmed changes are saved under your OpenStreetMap account.",
     accountIdentityOnly:
-      "During the pilot, edits are only available for approved tests on the OSM test server. Edits to real OpenStreetMap are not approved.",
+      "Writing to OpenStreetMap is currently disabled. You can search and view AEDs, but nothing can be saved right now.",
     accountDevSignIn: "Sign in to OSM test server",
     accountDevNotice: "For testing only: changes affect the OSM development environment.",
     accountDevSignedIn: "Connected to OSM test server",
@@ -158,7 +158,7 @@ export const translations = {
     accountSignOut: "Wyloguj się",
     accountProductionNotice: "Potwierdzone zmiany są zapisywane na Twoim koncie OpenStreetMap.",
     accountIdentityOnly:
-      "W pilotażu zmiany są możliwe tylko w zatwierdzonych testach na serwerze testowym OSM. Zmiany w prawdziwym OpenStreetMap nie są zatwierdzone.",
+      "Zapisywanie w OpenStreetMap jest obecnie wyłączone. Możesz szukać i przeglądać AED, ale nie możesz zapisać zmian.",
     accountDevSignIn: "Zaloguj się do serwera testowego OSM",
     accountDevNotice: "Tylko do testów: zmiany dotyczą wyłącznie środowiska deweloperskiego OSM.",
     accountDevSignedIn: "Połączono z serwerem testowym OSM",
@@ -212,8 +212,7 @@ export const translations = {
     accountSignedIn: "OpenStreetMapに接続済み",
     accountSignOut: "ログアウト",
     accountProductionNotice: "確認した変更はあなたのOpenStreetMapアカウントで保存されます。",
-    accountIdentityOnly:
-      "試験運用中の編集は、承認されたOSMテストサーバーでのテストに限られます。実際のOpenStreetMapへの編集は承認されていません。",
+    accountIdentityOnly: "現在、OpenStreetMapへの書き込みは無効です。AEDの検索と確認はできますが、保存はできません。",
     accountDevSignIn: "OSMテストサーバーにログイン",
     accountDevNotice: "テスト専用です。変更はOSM開発環境にのみ反映されます。",
     accountDevSignedIn: "OSMテストサーバーに接続済み",
@@ -269,7 +268,7 @@ export const translations = {
     accountSignOut: "Se déconnecter",
     accountProductionNotice: "Les changements confirmés sont enregistrés sous votre compte OpenStreetMap.",
     accountIdentityOnly:
-      "Pendant le pilote, les modifications sont possibles uniquement pour des tests approuvés sur le serveur de test OSM. Les modifications sur OpenStreetMap réel ne sont pas autorisées.",
+      "L’écriture dans OpenStreetMap est actuellement désactivée. Vous pouvez rechercher et consulter les DAE, mais pas enregistrer.",
     accountDevSignIn: "Se connecter au serveur de test OSM",
     accountDevNotice: "Tests uniquement : les changements concernent seulement l’environnement de développement OSM.",
     accountDevSignedIn: "Connecté au serveur de test OSM",
@@ -324,7 +323,7 @@ export const translations = {
     accountSignOut: "Cerrar sesión",
     accountProductionNotice: "Los cambios confirmados se guardan bajo tu cuenta de OpenStreetMap.",
     accountIdentityOnly:
-      "Durante el piloto, solo se permiten cambios en pruebas autorizadas en el servidor de pruebas de OSM. Los cambios en OpenStreetMap real no están autorizados.",
+      "La escritura en OpenStreetMap está desactivada en este momento. Puedes buscar y consultar DEA, pero no guardar cambios.",
     accountDevSignIn: "Iniciar sesión en el servidor de pruebas de OSM",
     accountDevNotice: "Solo para pruebas: los cambios afectan únicamente al entorno de desarrollo de OSM.",
     accountDevSignedIn: "Conectado al servidor de pruebas de OSM",

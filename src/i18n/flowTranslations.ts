@@ -70,8 +70,12 @@ export const flowTranslations = {
     recoveryNeedProductionSignIn: "Melde dich bei OpenStreetMap an, um den offenen Speichervorgang zu prüfen.",
     recoveryWritesDisabled:
       "Schreiben auf dem Testserver ist abgeschaltet. Der Vorgang bleibt gespeichert; versuche es später erneut.",
+    recoveryProductionWritesDisabled:
+      "Schreiben in OpenStreetMap ist im Moment abgeschaltet. Der Vorgang bleibt gespeichert; versuche es später erneut.",
     recoveryWrongAccount:
       "Du bist mit einem anderen OSM-Testserver-Konto angemeldet. Melde dich mit dem Konto an, das den Vorgang gestartet hat.",
+    recoveryProductionWrongAccount:
+      "Du bist mit einem anderen OpenStreetMap-Konto angemeldet. Melde dich mit dem Konto an, das den Vorgang gestartet hat.",
     buildVersion: "Version {revision}",
     soundToggle: "Ton, wenn das Speichern gelingt",
     unnamedAed: "AED (ohne Namen)",
@@ -305,8 +309,12 @@ export const flowTranslations = {
     recoveryNeedSignIn: "Sign in to the OSM test server to check the pending save.",
     recoveryNeedProductionSignIn: "Sign in to OpenStreetMap to check the pending save.",
     recoveryWritesDisabled: "Writing to the test server is disabled. The operation stays saved; try again later.",
+    recoveryProductionWritesDisabled:
+      "Writing to OpenStreetMap is currently disabled. The operation stays saved; try again later.",
     recoveryWrongAccount:
       "You are signed in to a different OSM test-server account. Use the account that started this operation.",
+    recoveryProductionWrongAccount:
+      "You are signed in to a different OpenStreetMap account. Use the account that started this operation.",
     buildVersion: "Version {revision}",
     soundToggle: "Sound when saving succeeds",
     unnamedAed: "AED (no name)",
@@ -536,7 +544,11 @@ export const flowTranslations = {
     recoveryNeedSignIn: "Zaloguj się na serwerze testowym OSM, aby sprawdzić oczekujący zapis.",
     recoveryNeedProductionSignIn: "Zaloguj się do OpenStreetMap, aby sprawdzić oczekujący zapis.",
     recoveryWritesDisabled: "Zapisy na serwerze testowym są wyłączone. Operacja pozostaje zapisana; spróbuj później.",
+    recoveryProductionWritesDisabled:
+      "Zapisy w OpenStreetMap są obecnie wyłączone. Operacja pozostaje zapisana; spróbuj później.",
     recoveryWrongAccount: "Zalogowano na inne konto testowe OSM. Zaloguj się na konto, które rozpoczęło tę operację.",
+    recoveryProductionWrongAccount:
+      "Zalogowano na inne konto OpenStreetMap. Zaloguj się na konto, które rozpoczęło tę operację.",
     buildVersion: "Wersja {revision}",
     soundToggle: "Dźwięk po udanym zapisie",
     unnamedAed: "AED (bez nazwy)",
@@ -769,8 +781,12 @@ export const flowTranslations = {
     recoveryNeedProductionSignIn: "保留中の保存を確認するには、OpenStreetMapにログインしてください。",
     recoveryWritesDisabled:
       "テストサーバーへの書き込みは無効です。操作は保存されています。後でもう一度お試しください。",
+    recoveryProductionWritesDisabled:
+      "現在OpenStreetMapへの書き込みは無効です。操作は保存されています。後でもう一度お試しください。",
     recoveryWrongAccount:
       "別のOSMテストサーバーアカウントにログインしています。この操作を開始したアカウントでログインしてください。",
+    recoveryProductionWrongAccount:
+      "別のOpenStreetMapアカウントにログインしています。この操作を開始したアカウントでログインしてください。",
     buildVersion: "バージョン {revision}",
     soundToggle: "保存に成功したら音を鳴らす",
     unnamedAed: "AED（名称なし）",
@@ -1002,8 +1018,12 @@ export const flowTranslations = {
     recoveryNeedProductionSignIn: "Connectez-vous à OpenStreetMap pour vérifier l’enregistrement en attente.",
     recoveryWritesDisabled:
       "Les écritures sur le serveur de test sont désactivées. L’opération reste enregistrée ; réessayez plus tard.",
+    recoveryProductionWritesDisabled:
+      "L’écriture dans OpenStreetMap est actuellement désactivée. L’opération reste enregistrée ; réessayez plus tard.",
     recoveryWrongAccount:
       "Vous êtes connecté à un autre compte du serveur de test OSM. Reconnectez-vous avec le compte qui a commencé cette opération.",
+    recoveryProductionWrongAccount:
+      "Vous êtes connecté à un autre compte OpenStreetMap. Reconnectez-vous avec le compte qui a commencé cette opération.",
     buildVersion: "Version {revision}",
     soundToggle: "Son lorsque l'enregistrement réussit",
     unnamedAed: "DAE (sans nom)",
@@ -1238,8 +1258,12 @@ export const flowTranslations = {
     recoveryNeedProductionSignIn: "Inicia sesión en OpenStreetMap para comprobar el guardado pendiente.",
     recoveryWritesDisabled:
       "La escritura en el servidor de pruebas está desactivada. La operación sigue guardada; inténtalo más tarde.",
+    recoveryProductionWritesDisabled:
+      "La escritura en OpenStreetMap está desactivada en este momento. La operación sigue guardada; inténtalo más tarde.",
     recoveryWrongAccount:
       "Has iniciado sesión con otra cuenta del servidor de pruebas de OSM. Usa la cuenta que inició esta operación.",
+    recoveryProductionWrongAccount:
+      "Has iniciado sesión con otra cuenta de OpenStreetMap. Usa la cuenta que inició esta operación.",
     buildVersion: "Versión {revision}",
     soundToggle: "Sonido cuando el guardado se completa",
     unnamedAed: "DEA (sin nombre)",
