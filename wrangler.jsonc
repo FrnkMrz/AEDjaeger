@@ -3,11 +3,17 @@
   "name": "aedjaeger",
   "main": "server/worker.ts",
   "compatibility_date": "2026-10-20",
-  "workers_dev": true,
+  // Abgeschaltet: Die App läuft produktiv ausschließlich unter https://aedjaeger.de.
+  "workers_dev": false,
   // Eigene Domain (eingerichtet am 27.11.2026). Der Eintrag hält die Custom Domain bei jedem Deploy fest, damit ein
   // Deploy sie nicht verliert. Die Zone aedjaeger.de liegt im Cloudflare-Konto (Free); www leitet per Regel auf die
-  // Hauptadresse um. workers.dev bleibt vorerst an, bis der Projektinhaber über das Abschalten entscheidet.
+  // Hauptadresse um.
   "routes": [{ "pattern": "aedjaeger.de", "custom_domain": true }],
+  // Täglicher Aufräumlauf (03:17 UTC) löscht abgelaufene Sitzungen, OAuth-Vorgänge, Cooldowns, Budget- und Schreibdaten,
+  // damit die in datenschutz.html zugesicherten Fristen auch ohne laufenden Verkehr eingehalten werden.
+  "triggers": {
+    "crons": ["17 3 * * *"]
+  },
   // Pilot OAuth flags and endpoints are managed as dashboard vars; keep them during code deployments.
   "keep_vars": true,
   "send_metrics": false,

@@ -6,11 +6,13 @@ Alle relevanten Änderungen an AEDjaeger werden hier nachvollziehbar festgehalte
 
 ### Added
 
+- Täglicher Cloudflare-Cron-Aufräumlauf (`scheduled` um 03:17 UTC) löscht abgelaufene Sitzungen, OAuth-Vorgänge, Cooldowns, Analyse-Budgets und Schreibvorgänge unabhängig von laufendem Verkehr; neue additive D1-Migration `0015_add_cleanup_indexes.sql` verhindert Full-Table-Scans bei Login, Suche und Bereinigung.
 - Impressum (`/impressum`) und Datenschutzerklärung (`/datenschutz`) auf Deutsch und Englisch, erreichbar im Info-Dialog unter „Rechtliches“ (in allen sechs Sprachen beschriftet; außer auf Deutsch führen die Links zur englischen Fassung). Anbieterangaben wie bei OpenFireMap. Statische Seiten ohne Skript und ohne fremde Server.
 - Grenzen am echten OSM einstellbar: Die Worker-Variablen `OSM_PROD_DAILY_WRITE_LIMIT` (Schreibvorgänge je Konto und UTC-Tag, Standard 20, erlaubt 1 bis 500) und `OSM_PROD_AED_WRITE_LIMIT` (Änderungen je AED in 24 Stunden, Standard 5, erlaubt 1 bis 50) wirken ohne Deploy. Leere, ungültige oder zu große Werte gelten als Standard. Erreicht jemand eine Grenze, nennt die App die eingestellten Zahlen in allen sechs Sprachen.
 
 ### Changed
 
+- `workers.dev`-Adresse abgeschaltet (`"workers_dev": false` in `wrangler.jsonc`); die App läuft produktiv ausschließlich unter `https://aedjaeger.de`. Datenschutzerklärung an den täglichen Cron-Löschlauf und die tatsächliche Speicherung angepasst.
 - Oberfläche und Texte in allen sechs Sprachen auf das Wesentliche gekürzt: schmälere Start- und Anmeldekarte ohne dekorative Zusatzzeilen und doppelte Hinweise, gestraffter Info-Dialog ohne „Pilot“-Vermerk und ohne „Pilotversion“ in der Fußzeile. Der Info-Dialog lässt sich jetzt auch durch Antippen außerhalb schließen (`closedby="any"` mit Fallback) und verhindert Mitschrollen des Hintergrunds.
 - Der Knopf „Mit OSM-Testserver anmelden“ ist standardmäßig versteckt. Er erscheint nur auf Geräten, die einmal `https://aedjaeger.de/?testserver` aufgerufen haben; `?testserver=aus` blendet ihn wieder aus. `OSM_DEV_LOGIN_ENABLED` bleibt der Hauptschalter. Ein offener Testserver-Vorgang und eine abgeschaltete Anmeldung am echten OSM zeigen den Knopf weiter an, damit niemand ohne Weg dasteht.
 - Anmeldung hält länger: Statt nach festen 12 Stunden läuft die Anmeldung erst nach 90 Tagen ohne Nutzung ab. Jedes Öffnen der App verlängert Sitzung und Cookie wieder auf 90 Tage (höchstens einmal am Tag). Der OSM-Zugangsschlüssel ist nicht mehr auf 12 Stunden begrenzt, bleibt aber an die Sitzung gebunden: Abmelden oder Ablauf löscht ihn. Wer bei der Umstellung angemeldet ist, meldet sich einmal neu an. Die Datenschutzerklärung ist angepasst.
