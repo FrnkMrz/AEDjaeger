@@ -142,7 +142,7 @@ ${alternates}
       </a>
       <div class="topbar-actions">
         <details class="lang-menu">
-          <summary aria-label="${escapeHtml(data.ui.langLabel)}">${escapeHtml(meta.name)} ▾</summary>
+          <summary aria-label="${escapeHtml(`${meta.name} – ${data.ui.langLabel}`)}">${escapeHtml(meta.name)} ▾</summary>
           <ul class="lang-list">${langMenuItems}</ul>
         </details>
         <a class="btn btn-primary btn-compact" href="/">${escapeHtml(data.ui.openApp)}</a>

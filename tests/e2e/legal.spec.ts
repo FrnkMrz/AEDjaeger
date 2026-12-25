@@ -85,3 +85,21 @@ test("opening the privacy policy keeps the running app and its photo in the firs
   await page.keyboard.press("Escape");
   await expect(confirm).toBeVisible();
 });
+
+test("help documentation pages stay free of horizontal overflow at 320 px and pass accessibility checks in all six languages", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  for (const path of ["/help/", "/help/en/", "/help/pl/", "/help/ja/", "/help/fr/", "/help/es/"]) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(200);
+    await expect(page.locator("h1").first()).toBeVisible();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, `${path} horizontal overflow`).toBeLessThanOrEqual(0);
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(
+      results.violations.map((violation) => violation.id),
+      `${path} axe violations`,
+    ).toEqual([]);
+  }
+});
