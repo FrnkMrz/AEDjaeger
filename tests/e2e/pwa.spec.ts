@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import packageJson from "../../package.json" with { type: "json" };
 import {
   languageCodes,
   visionObservation,
@@ -378,7 +379,9 @@ test("the info dialog shows the build version, the same one the server publishes
     await page.locator("#language").selectOption(code);
     await page.locator("#open-info").click();
     const line = page.locator("#build-version");
-    await expect(line, `Versionszeile in ${code}`).toContainText(`${expectedWord[code]} ${published.revision}`);
+    await expect(line, `Versionszeile in ${code}`).toContainText(
+      `${expectedWord[code]} ${packageJson.version} (${published.revision})`,
+    );
     // Zusätzlich steht die Build-Zeit dabei, zurückgerechnet aus der Revision (hier das aktuelle Jahr des Builds).
     await expect(line, `Build-Zeit in ${code}`).toContainText(String(new Date().getFullYear()));
     await page.keyboard.press("Escape");
@@ -389,7 +392,7 @@ test("the build number sits small in the footer of every screen and matches the 
   await page.goto("/");
   const published = (await (await page.request.get("/version.json")).json()) as { revision: string };
   const mark = page.locator("footer #build-mark");
-  await expect(mark).toContainText(`Version ${published.revision}`);
+  await expect(mark).toContainText(`Version ${packageJson.version} (${published.revision})`);
   // Mit Datum und Uhrzeit des Builds, damit die Nummer nicht kryptisch bleibt.
   await expect(mark).toContainText(String(new Date().getFullYear()));
   // Auch die Versionszeile bleibt bei der Mindestgröße von 12 px lesbar.

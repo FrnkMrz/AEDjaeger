@@ -13,18 +13,26 @@ export function renderWriteRecovery(context: RecoveryContext): string {
   // Ein Vorgang am echten OSM lässt sich nur in einer Sitzung am echten OSM fortsetzen, einer am Testserver nur dort.
   const production = state.request.environment === "production";
   const rightSession = production ? !context.developmentSession : context.developmentSession;
-  const writesAvailable = production ? context.productionWriteAvailable : context.developmentWriteAvailable;
+  const writesAvailable = production
+    ? state.request.kind === "create-node"
+      ? context.productionNewAedsAvailable
+      : context.productionWriteAvailable
+    : context.developmentWriteAvailable;
   const statusKeys = production ? productionWriteStatusKeys : developmentWriteStatusKeys;
   const blockedReason =
     state.writeStatus === "uncertain" && (isRecoveryOwnerMismatch() || !rightSession || !writesAvailable)
       ? tv(
           isRecoveryOwnerMismatch()
-            ? "recoveryWrongAccount"
+            ? production
+              ? "recoveryProductionWrongAccount"
+              : "recoveryWrongAccount"
             : !rightSession
               ? production
                 ? "recoveryNeedProductionSignIn"
                 : "recoveryNeedSignIn"
-              : "recoveryWritesDisabled",
+              : production
+                ? "recoveryProductionWritesDisabled"
+                : "recoveryWritesDisabled",
         )
       : "";
   // Bei einer Neuanlage steht die Position da; bei einem Prüfdatum genügt die Bezeichnung des AED.

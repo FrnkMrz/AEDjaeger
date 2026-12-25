@@ -1,7 +1,8 @@
 {
   "name": "aedjaeger",
   "private": true,
-  "version": "0.3.0",
+  "version": "26.12.0",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
@@ -25,11 +26,11 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.6.11",
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "typescript": "^7.0.2",
-    "vite": "^8.4.2",
+    "vite": "^8.4.4",
     "vitest": "^5.1.2",
-    "wrangler": "^4.172.1"
+    "wrangler": "^4.174.0"
   },
   "dependencies": {
     "@mapbox/vector-tile": "^3.0.0",

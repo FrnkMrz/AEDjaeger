@@ -13,6 +13,22 @@ export function isCalendarDate(value: unknown): value is string {
   return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 }
 
+/** Nur überschreiben, wenn das vorhandene Datum sicher nicht nach der Beobachtung liegen kann. */
+export function canReplaceCheckDate(existing: string | null | undefined, observedOn: string): boolean {
+  if (!existing) return true;
+  if (isCalendarDate(existing)) return existing <= observedOn;
+  if (/^\d{4}$/u.test(existing)) return `${existing}-12-31` <= observedOn;
+  if (/^\d{4}-\d{2}$/u.test(existing)) {
+    // Der tatsächliche Prüftag kann jeder Tag des Monats sein; der letzte Tag ist die sichere Obergrenze.
+    for (const day of ["31", "30", "29", "28"]) {
+      const lastPossibleDay = `${existing}-${day}`;
+      if (isCalendarDate(lastPossibleDay)) return lastPossibleDay <= observedOn;
+    }
+  }
+  // Nicht interpretierbare OSM-Werte dürfen nicht stillschweigend überschrieben werden.
+  return false;
+}
+
 /** Format a date-only OSM value without shifting its day through the device timezone. */
 export function formatCalendarDate(value: string, language: string): string {
   if (!isCalendarDate(value)) return value;

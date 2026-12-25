@@ -1,10 +1,14 @@
 import { defineConfig } from "vitest/config";
+import packageJson from "./package.json" with { type: "json" };
 
 // A build id covers shell files that do not have content-hashed filenames, such as the manifest and icon.
 const buildRevision = Date.now().toString(36);
 
 export default defineConfig({
-  define: { __AEDJAEGER_BUILD_REVISION__: JSON.stringify(buildRevision) },
+  define: {
+    __AEDJAEGER_BUILD_REVISION__: JSON.stringify(buildRevision),
+    __AEDJAEGER_APP_VERSION__: JSON.stringify(packageJson.version),
+  },
   // Mirrors Cloudflare's static-asset _headers file so browser tests exercise
   // the same restrictive policy locally instead of silently bypassing it.
   preview: {

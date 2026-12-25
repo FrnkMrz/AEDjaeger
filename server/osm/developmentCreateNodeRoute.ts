@@ -5,6 +5,7 @@ import {
   claimOSMDevelopmentUpload,
   failEmptyUncertainOSMDevelopmentWrite,
   failStaleStartedOSMDevelopmentWrite,
+  findOSMDevelopmentWrite,
   finishStartedOSMDevelopmentWrite,
   hashOSMDevelopmentWriteOwner,
   hashOSMDevelopmentWriteValue,
@@ -119,8 +120,14 @@ async function handleCreateNode(
   const enabled = production
     ? environment.OSM_PROD_WRITES_ENABLED === "true" && environment.OSM_PROD_NEW_AEDS_ENABLED === "true"
     : environment.OSM_DEV_WRITES_ENABLED === "true";
-  if (!enabled || !environment.DB || !environment.OSM_OAUTH_ENCRYPTION_KEY) {
-    return jsonResponse({ error: production ? "production_write_unavailable" : "development_write_unavailable" }, 503);
+  const unavailableError = production ? "production_write_unavailable" : "development_write_unavailable";
+  if (!environment.DB || !environment.OSM_OAUTH_ENCRYPTION_KEY) {
+    return jsonResponse({ error: unavailableError }, 503);
+  }
+  if (!enabled) {
+    const reconciled = await tryReconcileCreateWhileDisabled(request, environment, dependencies);
+    if (reconciled) return reconciled;
+    return jsonResponse({ error: unavailableError }, 503);
   }
   if (request.headers.get("Content-Type")?.split(";", 1)[0]?.trim().toLowerCase() !== "application/json") {
     return jsonResponse({ error: "unsupported_media_type" }, 415);
@@ -668,12 +675,76 @@ function parseXmlAttributes(value: string): Record<string, string> {
   return attributes;
 }
 function decodeXml(value: string): string {
-  return value
-    .replaceAll("&quot;", '"')
-    .replaceAll("&apos;", "'")
-    .replaceAll("&lt;", "<")
-    .replaceAll("&gt;", ">")
-    .replaceAll("&amp;", "&");
+  return value.replace(/&([^;]+);/gu, (entity, name: string) => {
+    if (name === "quot") return '"';
+    if (name === "apos") return "'";
+    if (name === "lt") return "<";
+    if (name === "gt") return ">";
+    if (name === "amp") return "&";
+    if (/^#\d+$/u.test(name)) {
+      const code = Number.parseInt(name.slice(1), 10);
+      return Number.isSafeInteger(code) && code >= 0x20 && code <= 0x10ffff ? String.fromCodePoint(code) : entity;
+    }
+    if (/^#x[0-9a-f]+$/iu.test(name)) {
+      const code = Number.parseInt(name.slice(2), 16);
+      return Number.isSafeInteger(code) && code >= 0x20 && code <= 0x10ffff ? String.fromCodePoint(code) : entity;
+    }
+    return entity;
+  });
+}
+
+async function tryReconcileCreateWhileDisabled(
+  request: Request,
+  environment: Environment,
+  dependencies: Dependencies,
+): Promise<Response | null> {
+  if (!environment.DB || !environment.OSM_OAUTH_ENCRYPTION_KEY) return null;
+  if (request.headers.get("Content-Type")?.split(";", 1)[0]?.trim().toLowerCase() !== "application/json") return null;
+  const sessionToken = readOSMSessionCookie(request.headers.get("Cookie"));
+  if (!sessionToken) return null;
+  const now = (dependencies.now ?? Date.now)();
+  let session: { subject: string; environment: "production" | "development" } | null;
+  try {
+    session = await findOSMSession(environment.DB, sessionToken, now, dependencies.crypto);
+  } catch {
+    return null;
+  }
+  if (session?.environment !== osmEnvironmentOf(dependencies)) return null;
+  let input: CreateRequest;
+  try {
+    input = parseRequest(await readLimitedBody(request, MAX_BODY_BYTES), now);
+  } catch {
+    return null;
+  }
+  let token: string;
+  let ownerHash: string;
+  let requestHash: string;
+  try {
+    const key = await importOAuthEncryptionKey(environment.OSM_OAUTH_ENCRYPTION_KEY);
+    const storedToken = await findOSMOAuthToken(environment.DB, sessionToken, now, key, dependencies.crypto);
+    if (!storedToken) return null;
+    token = storedToken;
+    ownerHash = await hashOSMDevelopmentWriteOwner(session, environment.OSM_OAUTH_ENCRYPTION_KEY, dependencies.crypto);
+    if (input.recovery_identity && input.recovery_identity !== ownerHash) return null;
+    input.recovery_identity = ownerHash;
+    requestHash = await hashOSMDevelopmentWriteValue(serializeCreateRequestForHash(input), dependencies.crypto);
+    const legacySessionHash = await hashOSMDevelopmentWriteValue(sessionToken, dependencies.crypto);
+    await migrateLegacyOSMDevelopmentWriteOwner(environment.DB, legacySessionHash, ownerHash);
+  } catch {
+    return null;
+  }
+  const operation = await findOSMDevelopmentWrite(environment.DB, ownerHash, input.operation_id, now);
+  if (!operation || operation.request_hash !== requestHash) return null;
+  if (operation.state === "complete") return completeResponse(operation);
+  if (operation.state === "conflict") return jsonResponse({ error: "nearby_aed_found" }, 409);
+  if (operation.state === "failed") return jsonResponse({ error: "write_failed" }, 502);
+  if (operation.state === "uploaded") {
+    return finishChangeset(environment.DB, ownerHash, input.operation_id, operation, token, dependencies);
+  }
+  if (operation.state === "uploading" || operation.state === "uncertain") {
+    return reconcileUncertainCreate(environment.DB, ownerHash, input, operation, token, dependencies);
+  }
+  return null;
 }
 function nearNumber(value: string | undefined, expected: number): boolean {
   return value !== undefined && Number.isFinite(Number(value)) && Math.abs(Number(value) - expected) < 0.0000001;

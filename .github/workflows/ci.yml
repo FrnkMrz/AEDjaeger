@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       deploy_to_workers:
-        description: "Den geprüften main-Stand auf workers.dev veröffentlichen"
+        description: "Den geprüften main-Stand auf aedjaeger.de (Cloudflare Workers) veröffentlichen"
         required: true
         type: boolean
         default: false

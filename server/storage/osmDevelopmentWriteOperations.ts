@@ -2,14 +2,7 @@ import { sha256Hex } from "../crypto/hash";
 import type { D1Database } from "./d1";
 
 export type OSMDevelopmentWriteState =
-  | "started"
-  | "changeset-created"
-  | "uploading"
-  | "uncertain"
-  | "uploaded"
-  | "complete"
-  | "conflict"
-  | "failed";
+  "started" | "changeset-created" | "uploading" | "uncertain" | "uploaded" | "complete" | "conflict" | "failed";
 
 export type OSMDevelopmentWriteOperation = {
   request_hash: string;
@@ -322,6 +315,21 @@ export async function releaseUnchangedOSMProductionWrite(
     .bind(ownerHash, operationId)
     .run();
   if (!result.success) throw new Error("D1 delete failed");
+}
+
+/** Liest einen bestehenden Vorgang, ohne ihn anzulegen oder gegen Limits zu zählen (z. B. Statusprüfung bei Abschalter). */
+export async function findOSMDevelopmentWrite(
+  database: D1Database,
+  ownerHash: string,
+  operationId: string,
+  now: number,
+): Promise<OSMDevelopmentWriteOperation | null> {
+  if (!isSha256(ownerHash) || !isUuid(operationId) || !isTimestamp(now)) return null;
+  try {
+    return await readOperation(database, ownerHash, operationId, now);
+  } catch {
+    return null;
+  }
 }
 
 /** Liest einen Vorgang und prüft jede Spalte, bevor ihr Inhalt verwendet wird. */

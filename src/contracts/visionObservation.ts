@@ -47,8 +47,7 @@ export function isAedRecognized(observation: Pick<VisionObservation, "scene">): 
 }
 
 export type VisionObservationParseResult =
-  | { ok: true; value: VisionObservation }
-  | { ok: false; reason: "invalid-shape" };
+  { ok: true; value: VisionObservation } | { ok: false; reason: "invalid-shape" };
 
 /**
  * Grenzen der Beobachtung. Sie stehen an einer Stelle, weil die strenge Prüfung hier und die

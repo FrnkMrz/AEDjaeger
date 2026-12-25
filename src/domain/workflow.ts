@@ -60,9 +60,7 @@ export type DevelopmentWriteRequest = {
 
 /** Ladezustand des frischen AED-Stands beim Ergänzen von Angaben. */
 export type ExistingAedLoad =
-  | { status: "loading" }
-  | { status: "error"; code: ExistingNodeErrorCode }
-  | { status: "ready"; node: ExistingNode };
+  { status: "loading" } | { status: "error"; code: ExistingNodeErrorCode } | { status: "ready"; node: ExistingNode };
 
 export type FlowState =
   | { kind: "ready" }

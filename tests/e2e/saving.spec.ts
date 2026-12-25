@@ -799,19 +799,17 @@ test("a photo older than the check date already in OSM cannot be saved, says why
     { development: true },
   );
   await page.locator('[data-action="preview-candidate"]').click();
-  await expect(page.locator(".result-message")).toContainText(
-    "In OpenStreetMap steht schon ein neueres Prüfdatum (1. Januar 2099)",
-  );
+  await expect(page.locator(".result-message")).toContainText("Das Prüfdatum in OpenStreetMap (1. Januar 2099)");
   await expect(page.locator(".result-message")).toContainText("Es wird nichts geändert");
   // Kein Speichern-Knopf und kein „nur eine Vorschau“.
   await expect(page.getByRole("button", { name: "Testserver: Prüfdatum speichern" })).toHaveCount(0);
   await expect(page.locator(".result-message")).not.toContainText("Nur eine Vorschau");
   await expect(page.locator(".result-message")).not.toContainText("kein einzelner AED-Knoten");
   const expected: Record<string, string> = {
-    de: "neueres Prüfdatum",
-    en: "newer check date",
-    pl: "nowsza data kontroli",
-    ja: "新しい確認日",
+    de: "möglicherweise neuer",
+    en: "may be newer",
+    pl: "może być nowsza",
+    ja: "新しい可能性",
     fr: "plus récente",
     es: "más reciente",
   };
