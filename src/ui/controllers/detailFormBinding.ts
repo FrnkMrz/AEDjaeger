@@ -69,8 +69,14 @@ export function bindDetailForm(root: ParentNode, context: DetailFormBindingConte
     if (!button) return;
     const form = context.getForm();
     if (button.dataset.detailAddloc !== undefined) {
+      const addition = button.dataset.detailAddloc.trim();
       const base = form.location.trim();
-      const next = base === "" ? button.dataset.detailAddloc : `${base}, ${button.dataset.detailAddloc}`;
+      const existingParts = base
+        .split(",")
+        .map((part) => part.trim().toLowerCase())
+        .filter((part) => part.length > 0);
+      if (existingParts.includes(addition.toLowerCase())) return;
+      const next = base === "" ? addition : `${base}, ${addition}`;
       if (next.length > DETAIL_LIMITS.location) return;
       form.location = next;
       const input = host.querySelector<HTMLInputElement>("#detail-location");

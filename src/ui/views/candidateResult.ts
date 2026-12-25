@@ -85,15 +85,25 @@ export function renderCandidateResult(context: CandidateResultContext): string {
   const newEntryAction = mayPrepareNewEntry
     ? `<section class="position-picker-panel" aria-labelledby="new-aed-position-title"><h3 id="new-aed-position-title">${tv("newPositionMapLabel")}</h3><p class="position-picker-help">${tv("newPositionMapHelp")}</p><div id="new-aed-position-map" class="position-map" role="application" tabindex="0" aria-label="${tv("newPositionMapLabel")}" aria-describedby="new-position-map-instructions"></div><p class="sr-only" id="new-position-map-instructions">${tv("mapNavigationHelp")}</p><p class="position-map-coordinates" id="new-aed-position-coordinates" aria-live="polite">${tv("newPreviewCoordinates", { latitude: selectedPosition.latitude.toFixed(5), longitude: selectedPosition.longitude.toFixed(5) })}</p><div class="position-confirmation"><label for="new-aed-position-confirmed"><input id="new-aed-position-confirmed" type="checkbox" /><span id="new-aed-position-label">${tv("newPositionConfirm", { latitude: selectedPosition.latitude.toFixed(5), longitude: selectedPosition.longitude.toFixed(5) })}</span></label><button class="button button-primary" data-action="preview-new-aed">${tv("newPreviewAction")}</button></div></section>`
     : "";
+  const productionMapOnlyNewEntry =
+    !context.developmentSession &&
+    context.productionNewAedsAvailable &&
+    photoSession.searchLocationSource === "map" &&
+    search.status === "complete" &&
+    (assessment.kind === "new-entry-eligible" || assessment.kind === "candidate-review");
+  const productionMapOnlyNotice =
+    productionMapOnlyNewEntry && !mayPrepareNewEntry
+      ? `<p class="simulation-note">${tv("productionNeedsDeviceLocation")}</p>`
+      : "";
   // Erste von zwei Bestätigungen für eine Neuanlage (siehe newEntryPanelOpen):
   // Erst dieser bewusste Tastendruck öffnet Karte und Positionsbestätigung.
   const startNewEntry =
     search.status !== "complete" || mayPrepareNewEntry
       ? ""
       : assessment.kind === "candidate-review"
-        ? `<button class="button button-quiet" data-action="none-of-these">${tv("noneMatchAction")}</button>`
+        ? `<button class="button button-secondary" data-action="none-of-these">${tv("noneMatchAction")}</button>`
         : assessment.kind === "new-entry-eligible"
-          ? `<button class="button button-quiet" data-action="start-new-entry">${tv("newEntryStart")}</button>`
+          ? `<button class="button button-secondary" data-action="start-new-entry">${tv("newEntryStart")}</button>`
           : "";
   // Übersichtskarte: zeigt den gesuchten Standort (roter Punkt) und die nummerierten Treffer.
   // Sie entfällt, sobald der Neuanlage-Bereich offen ist – dessen Karte zeigt dieselben Marker.
@@ -117,5 +127,5 @@ export function renderCandidateResult(context: CandidateResultContext): string {
         : "locationSourcePhone";
   // Bewusst keine technische Zeile mehr zu Datenstand und Snapshot-Kennung: Sie half bei der
   // Fehlersuche, aber nicht der Person vor Ort. Zu alte Daten sperrt der Server ohnehin.
-  return `${photoMarkup}<div class="result-message"><span class="status-icon status-warn" aria-hidden="true">?</span><div><h2>${tv("searchTitle")}</h2><p>${escapeHtml(outcome)}</p><p class="supporting-copy">${tv(locationSource)}</p>${overviewMap}${candidates ? `<ul class="candidate-list">${candidates}</ul>` : ""}</div></div>${newEntryAction}${retry}${startNewEntry}<button class="button button-quiet" data-action="retake">${tv("return")}</button>`;
+  return `${photoMarkup}<div class="result-message"><span class="status-icon status-warn" aria-hidden="true">?</span><div><h2>${tv("searchTitle")}</h2><p>${escapeHtml(outcome)}</p><p class="supporting-copy">${tv(locationSource)}</p>${overviewMap}${candidates ? `<ul class="candidate-list">${candidates}</ul>` : ""}</div></div>${newEntryAction}${retry}${productionMapOnlyNotice}${startNewEntry}<button class="button button-quiet" data-action="retake">${tv("return")}</button>`;
 }

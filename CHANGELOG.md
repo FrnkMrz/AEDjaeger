@@ -12,6 +12,7 @@ Alle relevanten Änderungen an AEDjaeger werden hier nachvollziehbar festgehalte
 
 ### Changed
 
+- Mobile Bedienung geschärft: Neuanlage-Schaltflächen in der Trefferliste klarer hervorgehoben (`button-secondary`), früher Hinweis bei selbst gesetztem Kartenpunkt im echten OSM-Betrieb (statt erst nach dem Detailformular), doppeltes Antippen von Standort-Schnellwörtern wird ignoriert, größerer Abstand zwischen Treffer-Schaltflächen und berührungsfreundliches Datumsfeld.
 - `workers.dev`-Adresse abgeschaltet (`"workers_dev": false` in `wrangler.jsonc`); die App läuft produktiv ausschließlich unter `https://aedjaeger.de`. Datenschutzerklärung an den täglichen Cron-Löschlauf und die tatsächliche Speicherung angepasst.
 - Oberfläche und Texte in allen sechs Sprachen auf das Wesentliche gekürzt: schmälere Start- und Anmeldekarte ohne dekorative Zusatzzeilen und doppelte Hinweise, gestraffter Info-Dialog ohne „Pilot“-Vermerk und ohne „Pilotversion“ in der Fußzeile. Der Info-Dialog lässt sich jetzt auch durch Antippen außerhalb schließen (`closedby="any"` mit Fallback) und verhindert Mitschrollen des Hintergrunds.
 - Der Knopf „Mit OSM-Testserver anmelden“ ist standardmäßig versteckt. Er erscheint nur auf Geräten, die einmal `https://aedjaeger.de/?testserver` aufgerufen haben; `?testserver=aus` blendet ihn wieder aus. `OSM_DEV_LOGIN_ENABLED` bleibt der Hauptschalter. Ein offener Testserver-Vorgang und eine abgeschaltete Anmeldung am echten OSM zeigen den Knopf weiter an, damit niemand ohne Weg dasteht.
