@@ -2,14 +2,7 @@ import { sha256Hex } from "../crypto/hash";
 import type { D1Database } from "./d1";
 
 export type OSMDevelopmentWriteState =
-  | "started"
-  | "changeset-created"
-  | "uploading"
-  | "uncertain"
-  | "uploaded"
-  | "complete"
-  | "conflict"
-  | "failed";
+  "started" | "changeset-created" | "uploading" | "uncertain" | "uploaded" | "complete" | "conflict" | "failed";
 
 export type OSMDevelopmentWriteOperation = {
   request_hash: string;

@@ -14,10 +14,7 @@ export interface ExistingNode {
 }
 
 export type ExistingNodeErrorCode =
-  | "authentication_required"
-  | "node_unavailable"
-  | "service_unavailable"
-  | "invalid_response";
+  "authentication_required" | "node_unavailable" | "service_unavailable" | "invalid_response";
 
 /** Fehler beim Laden. Der feste Code genügt der Oberfläche für eine verständliche Meldung. */
 export class ExistingNodeError extends Error {

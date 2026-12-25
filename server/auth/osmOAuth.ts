@@ -10,8 +10,7 @@ export type PkceTransaction = {
 };
 
 export type OSMCallbackResult =
-  | { ok: true; code: string }
-  | { ok: false; reason: "invalid_state" | "authorization_denied" | "invalid_response" };
+  { ok: true; code: string } | { ok: false; reason: "invalid_state" | "authorization_denied" | "invalid_response" };
 
 // Diese Helfer bereiten OAuth-Nachrichten nur vor und prüfen sie. Für einen
 // echten Login muss der Worker die Transaktion serverseitig speichern und
