@@ -43,12 +43,19 @@ describe("OSM change previews", () => {
     expect(previewExistingAedCheck(nodeCandidate, true, "2026-10-23")).toMatchObject({ kind: "ready" });
   });
 
-  it("ignores an existing check_date that is not a real date instead of blocking on it", () => {
-    for (const check_date of ["gestern", "2024-13-45", "2024-1-1", ""]) {
-      expect(
-        previewExistingAedCheck({ ...nodeCandidate, tags: { ...nodeCandidate.tags, check_date } }, true, "2023-12-31"),
-      ).toMatchObject({ kind: "ready" });
-    }
+  it.each([
+    ["2025-05", "2024-10-24", "blocked"],
+    ["2025-05", "2025-05-15", "blocked"],
+    ["2025-05", "2025-05-31", "ready"],
+    ["2024", "2024-12-30", "blocked"],
+    ["2024", "2024-12-31", "ready"],
+    ["2024-02", "2024-02-29", "ready"],
+    ["gestern", "2026-10-23", "blocked"],
+    ["2024-13", "2026-10-23", "blocked"],
+  ] as const)("compares OSM date %s conservatively against %s", (check_date, observed, kind) => {
+    expect(
+      previewExistingAedCheck({ ...nodeCandidate, tags: { ...nodeCandidate.tags, check_date } }, true, observed),
+    ).toMatchObject({ kind });
   });
 
   it("blocks an existing update until this candidate is explicitly confirmed", () => {

@@ -32,6 +32,7 @@ import {
   readLimitedBody,
   readLimitedText,
 } from "../http/requestGuards";
+import { canReplaceCheckDate } from "../../src/domain/localDate";
 import { isAcceptableObservationDate } from "./observationDate";
 import { validateDetailTags, type DetailTags } from "../../src/contracts/aedDetails";
 import { isChangesetLocale, PRODUCTION_CHANGESET_COMMENTS } from "../../src/contracts/changesetComment";
@@ -338,11 +339,7 @@ async function handleCheckDate(
     });
     return jsonResponse({ error: "version_conflict" }, 409);
   }
-  if (
-    input.expected_check_date &&
-    isCalendarDate(input.expected_check_date) &&
-    input.expected_check_date > input.observed_on
-  ) {
+  if (!canReplaceCheckDate(input.expected_check_date, input.observed_on)) {
     await safelyUpdate(environment.DB, {
       ownerHash,
       operationId: input.operation_id,
@@ -479,6 +476,19 @@ async function uploadNodeChange(
       now: (dependencies.now ?? Date.now)(),
     });
     return jsonResponse({ error: "version_conflict" }, 409);
+  }
+
+  // Wiederaufgenommene Vorgänge müssen dieselbe Datumsregel erfüllen wie neue Anfragen.
+  if (!canReplaceCheckDate(node.tags.check_date, input.observed_on)) {
+    await safelyCloseChangeset(operation.changeset_id, token, dependencies);
+    await safelyUpdate(database, {
+      ownerHash,
+      operationId: input.operation_id,
+      state: "conflict",
+      changesetId: operation.changeset_id,
+      now: (dependencies.now ?? Date.now)(),
+    });
+    return jsonResponse({ error: "newer_check_date_exists" }, 409);
   }
 
   // Alle bestehenden Tags bleiben; dazu kommen das Prüfdatum und (falls angefragt) die ergänzten Detailtags.
@@ -1105,12 +1115,6 @@ function isExpectedCheckDate(value: unknown): value is string {
   return typeof value === "string" && value.length > 0 && [...value].length <= 64 && !/[\x00-\x1f\x7f]/u.test(value);
 }
 
-function isCalendarDate(value: unknown): value is string {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/u.test(value)) return false;
-  const date = new Date(`${value}T00:00:00.000Z`);
-  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
-}
-
 async function tryReconcileWhileDisabled(
   request: Request,
   environment: DevelopmentWriteEnvironment,
@@ -1183,7 +1187,7 @@ async function safelyTouchStarted(
 
 async function safelyCloseChangeset(changesetId: string, token: string, dependencies: Dependencies): Promise<void> {
   try {
-    await closeChangeset(changesetId, token, dependencies.fetch ?? fetch, osmEnvironmentOf(dependencies));
+    await closeChangeset(token, changesetId, dependencies.fetch ?? fetch, osmEnvironmentOf(dependencies));
   } catch {
     /* Best-effort: Ein bereits gescheiterter oder abgebrochener Vorgang bleibt sicher markiert. */
   }

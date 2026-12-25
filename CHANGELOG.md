@@ -4,6 +4,10 @@ Alle relevanten Änderungen an AEDjaeger werden hier nachvollziehbar festgehalte
 
 ## [Unreleased]
 
+### Fixed
+
+- Ältere oder zeitlich nicht sicher einzuordnende Prüfungen überschreiben keine vorhandenen OSM-Prüfdaten; leere Changesets werden bei Fehlern geschlossen.
+
 ## [26.12.0] - 2026-12-25
 
 > Erstes öffentliches Release unter `https://aedjaeger.de` (MIT-Lizenz, `workers.dev` abgeschaltet, täglicher Cron-Löschlauf, D1-Indizes, gehärtetes OSM-Schreiben, bereinigte Oberfläche und Dokumentation).

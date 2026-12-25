@@ -82,7 +82,7 @@ export const flowTranslations = {
     previewArchiveNotice: "Dieser AED stammt aus dem echten OSM. Auf dem Testserver lässt er sich nicht ändern.",
     candidateTooFar: "Zu weit weg zum Bestätigen (über {meters} m). Vor einer Neuanlage prüfen.",
     previewNewerDate:
-      "In OpenStreetMap steht schon ein neueres Prüfdatum ({date}). Dein Foto ist älter. Es wird nichts geändert.",
+      "Das Prüfdatum in OpenStreetMap ({date}) ist möglicherweise neuer oder nicht vergleichbar. Es wird nichts geändert.",
     updateLosesPhoto: "Das aktuelle Foto geht dabei verloren.",
     updateWaitSave: "Neu laden geht, sobald das Speichern abgeschlossen ist.",
     locationTitle: "Standort für die Suche wählen",
@@ -321,7 +321,7 @@ export const flowTranslations = {
     previewArchiveNotice: "This AED comes from the real OSM. It cannot be changed on the test server.",
     candidateTooFar: "Too far away to confirm (over {meters} m). Check it before adding a new one.",
     previewNewerDate:
-      "OpenStreetMap already has a newer check date ({date}). Your photo is older. Nothing will be changed.",
+      "The check date in OpenStreetMap ({date}) may be newer or cannot be compared. Nothing will be changed.",
     updateLosesPhoto: "The current photo will be lost.",
     updateWaitSave: "You can reload once saving has finished.",
     locationTitle: "Choose a location for the search",
@@ -555,7 +555,7 @@ export const flowTranslations = {
     previewArchiveNotice: "Ten AED pochodzi z prawdziwego OSM. Nie można go zmienić na serwerze testowym.",
     candidateTooFar: "Za daleko, by potwierdzić (ponad {meters} m). Sprawdź przed dodaniem nowego.",
     previewNewerDate:
-      "W OpenStreetMap jest już nowsza data kontroli ({date}). Twoje zdjęcie jest starsze. Nic nie zostanie zmienione.",
+      "Data kontroli w OpenStreetMap ({date}) może być nowsza lub nie da się jej porównać. Nic nie zostanie zmienione.",
     updateLosesPhoto: "Bieżące zdjęcie zostanie utracone.",
     updateWaitSave: "Odświeżenie będzie możliwe po zakończeniu zapisu.",
     locationTitle: "Wybierz lokalizację do wyszukiwania",
@@ -792,8 +792,7 @@ export const flowTranslations = {
     unnamedAed: "AED（名称なし）",
     previewArchiveNotice: "このAEDは本番のOSMのものです。テストサーバーでは変更できません。",
     candidateTooFar: "確認するには遠すぎます（{meters} m超）。新規登録の前に確認してください。",
-    previewNewerDate:
-      "OpenStreetMapにはすでに新しい確認日（{date}）があります。写真のほうが古いため、何も変更されません。",
+    previewNewerDate: "OpenStreetMapの確認日（{date}）は新しい可能性があるか、比較できません。変更は行いません。",
     updateLosesPhoto: "現在の写真は失われます。",
     updateWaitSave: "保存が完了すると再読み込みできます。",
     locationTitle: "検索する位置を選択",
@@ -1030,7 +1029,7 @@ export const flowTranslations = {
     previewArchiveNotice: "Ce DAE provient du vrai OSM. Il ne peut pas être modifié sur le serveur de test.",
     candidateTooFar: "Trop loin pour confirmer (plus de {meters} m). À vérifier avant d'en ajouter un nouveau.",
     previewNewerDate:
-      "OpenStreetMap contient déjà une date de vérification plus récente ({date}). Votre photo est plus ancienne. Rien ne sera modifié.",
+      "La date de vérification dans OpenStreetMap ({date}) peut être plus récente ou impossible à comparer. Rien ne sera modifié.",
     updateLosesPhoto: "La photo actuelle sera perdue.",
     updateWaitSave: "Vous pourrez recharger une fois l’enregistrement terminé.",
     locationTitle: "Choisir le lieu de recherche",
@@ -1270,7 +1269,7 @@ export const flowTranslations = {
     previewArchiveNotice: "Este DEA procede del OSM real. No se puede cambiar en el servidor de pruebas.",
     candidateTooFar: "Demasiado lejos para confirmar (más de {meters} m). Revísalo antes de añadir uno nuevo.",
     previewNewerDate:
-      "OpenStreetMap ya tiene una fecha de comprobación más reciente ({date}). Tu foto es más antigua. No se cambiará nada.",
+      "La fecha de comprobación en OpenStreetMap ({date}) puede ser más reciente o no se puede comparar. No se cambiará nada.",
     updateLosesPhoto: "La foto actual se perderá.",
     updateWaitSave: "Podrás recargar cuando termine el guardado.",
     locationTitle: "Elige la ubicación de búsqueda",

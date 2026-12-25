@@ -1,3 +1,4 @@
+import { canReplaceCheckDate } from "./localDate";
 import { assessCandidates, distanceMeters, type Coordinate } from "./candidateMatch";
 import type { NearbyAedCandidate } from "../osm/candidateTypes";
 import { validateDetailTags, type DetailTags } from "../contracts/aedDetails";
@@ -92,7 +93,7 @@ export function previewExistingAedCheck(
   // älteres Datum darf ein neueres nie überschreiben. Der Server prüft das beim Speichern ebenfalls (409
   // "newer_check_date_exists"); hier zeigt die App es schon in der Vorschau, bevor jemand auf "Speichern" tippt.
   // Gleiches Datum bleibt erlaubt und endet beim Speichern mit "Schon aktuell".
-  if (typeof previousDate === "string" && isValidDate(previousDate) && previousDate > observedOn) {
+  if (typeof previousDate === "string" && !canReplaceCheckDate(previousDate, observedOn)) {
     return { kind: "blocked", reason: "newer-check-date-exists", existingDate: previousDate };
   }
   return {

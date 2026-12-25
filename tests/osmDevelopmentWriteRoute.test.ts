@@ -1426,6 +1426,64 @@ describe("OSM development writer: correcting existing details", () => {
     expect(await retryWhileDisabled.json()).toMatchObject({ status: "complete", version: 4 });
   });
 
+  it.each([
+    ["2025-05", "2024-10-24"],
+    ["2025-05", "2025-05-15"],
+    ["2025", "2025-11-30"],
+    ["unbekannt", "2026-10-24"],
+  ])("rejects unsafe existing date %s before writing %s", async (existing, observed) => {
+    const DB = await setupDatabase();
+    const api = makeStatefulFetch({ tags: { check_date: existing } });
+    const response = await handleDevelopmentCheckDate(
+      makeRequest({ ...requestBody, expected_check_date: existing, observed_on: observed }),
+      { ...correctionEnvironment, DB },
+      { now: () => now, fetch: api.fetcher },
+    );
+    expect(response.status).toBe(409);
+    expect(await response.json()).toEqual({ error: "newer_check_date_exists" });
+    expect(api.calls.some((call) => call.url.endsWith("/changeset/create"))).toBe(false);
+  });
+
+  it.each(["read failure", "version conflict", "unsafe date"])(
+    "closes an empty changeset after a resumed operation encounters %s",
+    async (scenario) => {
+      const DB = await setupDatabase();
+      const body =
+        scenario === "unsafe date"
+          ? { ...requestBody, expected_check_date: "2026-10", observed_on: "2026-10-24" }
+          : requestBody;
+      const ownerHash = requestBody.recovery_identity;
+      const requestHash = await hashOSMDevelopmentWriteValue(JSON.stringify({ ...body, recovery_identity: undefined }));
+      DB.operations.set(`${ownerHash}:${operationId}`, {
+        owner_hash: ownerHash,
+        operation_id: operationId,
+        request_hash: requestHash,
+        state: "changeset-created",
+        changeset_id: "77",
+        result_version: null,
+        result_node_id: null,
+        updated_at: now,
+        expires_at: now + 60 * 60 * 1_000,
+      });
+      const api = makeStatefulFetch({ tags: { check_date: body.expected_check_date } });
+      const fetcher: typeof fetch = async (input, init) => {
+        if (String(input).endsWith("/api/0.6/node/42.json")) {
+          if (scenario === "read failure") return new Response("error", { status: 503 });
+          if (scenario === "version conflict") api.state.version = 4;
+        }
+        return api.fetcher(input, init);
+      };
+      const response = await handleDevelopmentCheckDate(
+        makeRequest(body),
+        { ...environment, DB },
+        { now: () => now, fetch: fetcher },
+      );
+      expect(response.status).toBe(scenario === "read failure" ? 502 : 409);
+      expect(api.calls.some((call) => call.url.endsWith("/changeset/77/close"))).toBe(true);
+      expect(api.calls.some((call) => call.url.endsWith("/upload"))).toBe(false);
+    },
+  );
+
   it("retires a stale started check-date operation after its lease expires", async () => {
     const DB = await setupDatabase();
     const ownerHash = requestBody.recovery_identity;
