@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "title": "Pomoc i instrukcja · AEDjaeger",
+    "description": "Instrukcja AEDjaeger: sfotografuj defibrylator (AED) na miejscu, sprawdź OpenStreetMap, potwierdź wpis lub dodaj nowy."
+  },
+  "ui": {
+    "skip": "Przejdź do treści",
+    "docsBadge": "Pomoc",
+    "langLabel": "Wybierz język",
+    "openApp": "Otwórz aplikację",
+    "tocLabel": "Spis treści",
+    "versionLabel": "Wersja",
+    "footerNav": "Nawigacja w stopce",
+    "imprint": "Nota prawna",
+    "privacy": "Prywatność"
+  },
+  "hero": {
+    "eyebrow": "Dokumentacja · Wersja 26.12",
+    "title": "Sprawdzaj i dodawaj AED w kilka sekund",
+    "lead": "AEDjaeger to darmowa aplikacja webowa bez reklam dla OpenStreetMap. Wystarczy jedno zdjęcie na miejscu – aplikacja sprawdzi pobliskie wpisy, potwierdzi istniejący defibrylator lub pomoże dodać nowy.",
+    "ctaApp": "Otwórz AEDjaeger",
+    "ctaGuide": "Krótka instrukcja",
+    "shotAlt": "Ekran startowy AEDjaeger na smartfonie z przyciskami Zrób zdjęcie AED i Wybierz zdjęcie",
+    "shotCaption": "Ekran startowy: zacznij od razu – wystarczy jedno zdjęcie."
+  },
+  "toc": [
+    { "id": "start", "title": "1. Pierwsze kroki", "desc": "Instalacja PWA i przebieg" },
+    { "id": "konto", "title": "2. Logowanie OSM", "desc": "Konto, 90 dni sesji i bezpieczeństwo" },
+    { "id": "erfassen", "title": "3. Sprawdzanie i dodawanie", "desc": "Odległości, potwierdzenie i zapis" },
+    { "id": "details", "title": "4. Szczegóły AED", "desc": "Wszystkie obsługiwane tagi OSM" },
+    { "id": "faq", "title": "5. FAQ", "desc": "Prywatność, limity i serwer testowy" }
+  ],
+  "stepsTitle": "Jak działa AEDjaeger",
+  "stepsIntro": "Stworzony do szybkiego użycia w terenie – bez przeładowanych map i długich formularzy.",
+  "steps": [
+    {
+      "title": "Zrób zdjęcie",
+      "body": "Sfotografuj defibrylator lub skrzynkę AED na miejscu (albo wybierz świeże zdjęcie z galerii). Zdjęcie pozostaje na Twoim urządzeniu."
+    },
+    {
+      "title": "Sprawdź okolicę",
+      "body": "AEDjaeger używa GPS ze zdjęcia lub lokalizacji telefonu, aby pobrać aktualne dane AED z OpenStreetMap."
+    },
+    {
+      "title": "Potwierdź i zapisz",
+      "body": "W jednoznacznym przypadku wystarczy jedno stuknięcie, by zapisać datę kontroli – z protokołem zapisu i krótkim dźwiękiem potwierdzenia."
+    }
+  ],
+  "start": {
+    "title": "1. Pierwsze kroki i instalacja",
+    "intro": "AEDjaeger działa w przeglądarce pod adresem aedjaeger.de i można go dodać do ekranu głównego jak zwykłą aplikację.",
+    "installTitle": "Instalacja na telefonie (PWA)",
+    "installItems": [
+      "<strong>iPhone / iPad (Safari):</strong> Otwórz <code>https://aedjaeger.de</code> → Udostępnij → <strong>Do ekranu początkowego</strong>.",
+      "<strong>Android (Chrome):</strong> Otwórz <code>https://aedjaeger.de</code> → menu (⋮) → <strong>Zainstaluj aplikację</strong> lub <strong>Dodaj do ekranu głównego</strong>.",
+      "<strong>Zaleta:</strong> Uruchamia się na pełnym ekranie z zieloną ikoną AEDjaeger i automatycznie wykrywa aktualizacje."
+    ],
+    "workflowTitle": "Dlaczego aplikacja nie otwiera się od mapy?",
+    "workflowBody": "W terenie liczy się szybkość: stoisz już przed AED. Dlatego AEDjaeger zaczyna od aparatu, a mapa pojawia się tylko przy porównywaniu trafień lub ustawianiu nowego punktu.",
+    "emergencyNote": "Ważne: W nagłym wypadku zawsze najpierw zadzwoń pod numer alarmowy 112! Dane OpenStreetMap mogą być niekompletne lub nieaktualne.",
+    "shotAlt": "Wyszukiwanie w okolicy w AEDjaeger z mapą poglądową i ponumerowaną listą trafień",
+    "shotCaption": "Mapa poglądowa i lista pobliskich AED z odległościami."
+  },
+  "account": {
+    "title": "2. Konto OpenStreetMap i logowanie",
+    "intro": "Wszystkie zmiany trafiają bezpośrednio do otwartej mapy OpenStreetMap (OSM), dlatego wystarczy darmowe konto OSM.",
+    "items": [
+      "<strong>Zaloguj się raz, korzystaj przez 90 dni:</strong> Każde otwarcie aplikacji automatycznie przedłuża sesję o kolejne 90 dni.",
+      "<strong>Hasło zostaje w OSM:</strong> Logowanie odbywa się przez oficjalne OAuth na <code>openstreetmap.org</code>. AEDjaeger nigdy nie widzi Twojego hasła.",
+      "<strong>Lampka statusu w nagłówku:</strong> Zielona oznacza połączenie (stuknięcie otwiera Info i Wyloguj), czerwona prowadzi do logowania.",
+      "<strong>Nie masz konta?</strong> Na ekranie logowania znajduje się bezpośredni link do darmowej rejestracji w OpenStreetMap."
+    ],
+    "securityNote": "AEDjaeger nigdy nie zapisuje zmian w OpenStreetMap bez Twojego wyraźnego potwierdzenia na ekranie podglądu."
+  },
+  "capture": {
+    "title": "3. Sprawdzanie, potwierdzanie i dodawanie AED",
+    "intro": "Jasne progi odległości chronią OpenStreetMap przed duplikatami i błędnym przypisaniem.",
+    "distancesTitle": "Lokalizacja i progi odległości",
+    "distancesItems": [
+      "<strong>GPS ze zdjęcia ma pierwszeństwo:</strong> Jeśli zdjęcie zawiera GPS, aplikacja używa go w pierwszej kolejności. Przy świeżym zdjęciu z aparatu (do 5 minut) bez GPS używa lokalizacji telefonu po jednorazowej zgodzie.",
+      "<strong>Do 10 m:</strong> Bezpośrednie trafienie – potwierdź obecność AED jednym stuknięciem lub uzupełnij szczegóły.",
+      "<strong>Od 10 do 50 m:</strong> Informacja o pobliskim wpisie – za daleko na bezpośrednie potwierdzenie, ale sprawdź przed dodaniem nowego AED.",
+      "<strong>Nowy AED (maks. 100 m):</strong> Dodanie nowego AED do prawdziwego OpenStreetMap wymaga GPS ze zdjęcia lub telefonu (do 100 m); sam punkt ustawiony na mapie nie wystarcza."
+    ],
+    "confirmTitle": "Szybkie potwierdzenie vs. szczegóły",
+    "confirmBody": "Szybka ścieżka ustawia wyłącznie datę kontroli (<code>check_date</code>) i nie zmienia innych tagów. Starsze zdjęcie nigdy nie nadpisze nowszej daty kontroli w OSM.",
+    "saveTitle": "Przejrzyste okno zapisu i dźwięk potwierdzenia",
+    "saveBody": "Podczas zapisu okno pokazuje każdy krok (odczyt węzła, utworzenie zestawu zmian, wysłanie, zamknięcie) wraz z numerami OSM. Po udanym zapisie rozbrzmiewa krótki dźwięk (można go wyłączyć w Info).",
+    "shotAlt": "Ekran potwierdzenia istniejącego AED z datą kontroli i przyciskiem zapisu w OpenStreetMap",
+    "shotCaption": "Potwierdzenie istniejącego AED – wystarczy jedno stuknięcie."
+  },
+  "details": {
+    "title": "4. Szczegóły AED i tagi OSM",
+    "intro": "Dla nowych i istniejących AED możesz dobrowolnie uzupełnić przydatne informacje (lub poprawić istniejące wartości, gdy korekty są włączone).",
+    "body": "Wszystkie pola są opcjonalne: wszędzie domyślnie wybrano „Nie wiem”, co nie zapisuje żadnego tagu. Inne istniejące tagi pozostają nietknięte; AEDjaeger nigdy niczego nie usuwa.",
+    "colField": "Pole w aplikacji",
+    "colTag": "Tag OSM",
+    "colExample": "Przykład / wskazówka",
+    "rows": [
+      { "field": "Dokładne miejsce", "tag": "defibrillator:location", "example": "Wejście, hol, ściana zewnętrzna" },
+      { "field": "Kto może użyć?", "tag": "access", "example": "yes (każdy), customers (klienci), private" },
+      { "field": "Godziny dostępu", "tag": "opening_hours", "example": "24/7 lub np. Mo-Fr 08:00-18:00" },
+      { "field": "Wewnątrz czy na zewnątrz?", "tag": "indoor", "example": "yes (wewnątrz) lub no (na zewnątrz)" },
+      { "field": "Piętro / poziom", "tag": "level", "example": "Tylko wewnątrz: 0 = parter, -1 = piwnica" },
+      { "field": "Operator", "tag": "operator", "example": "Gmina, straż pożarna, firma" },
+      { "field": "Telefon", "tag": "phone", "example": "Numer kontaktowy/serwisowy (nie 112)" },
+      { "field": "Uwaga", "tag": "description", "example": "Dodatkowa wskazówka lokalizacji" },
+      { "field": "Numer urządzenia", "tag": "ref", "example": "Numer na skrzynce lub urządzeniu" }
+    ],
+    "safetyNote": "Ze względów bezpieczeństwa AEDjaeger nigdy nie zbiera kodów dostępu (defibrillator:code) i nie wysyła zdjęć do OpenStreetMap.",
+    "shotAlt": "Formularz szczegółów w AEDjaeger z opisem miejsca, dostępem, godzinami i lokalizacją wewnątrz/na zewnątrz",
+    "shotCaption": "Formularz szczegółów: duże przyciski, domyślnie „Nie wiem”."
+  },
+  "gallery": {
+    "title": "Wszystkie kroki na zrzutach ekranu",
+    "intro": "Tak wygląda pełny przebieg na telefonie – od zdjęcia do potwierdzonego zapisu.",
+    "items": [
+      { "img": "01-start", "title": "Start", "caption": "Od razu do aparatu.", "alt": "Ekran startowy AEDjaeger" },
+      {
+        "img": "02-search",
+        "title": "Wyszukiwanie",
+        "caption": "Mapa i ponumerowana lista.",
+        "alt": "Wyszukiwanie AEDjaeger"
+      },
+      {
+        "img": "03-confirm",
+        "title": "Potwierdzenie",
+        "caption": "Sprawdź datę i zapisz.",
+        "alt": "Potwierdzenie AEDjaeger"
+      },
+      {
+        "img": "04-details",
+        "title": "Szczegóły",
+        "caption": "Opcjonalne dane AED.",
+        "alt": "Formularz szczegółów AEDjaeger"
+      },
+      {
+        "img": "05-saved",
+        "title": "Zapisano",
+        "caption": "Protokół, numery OSM i dźwięk.",
+        "alt": "Okno zapisu AEDjaeger"
+      }
+    ]
+  },
+  "faq": {
+    "title": "5. Najczęstsze pytania (FAQ)",
+    "intro": "Odpowiedzi na najważniejsze pytania dotyczące prywatności, limitów i testowania.",
+    "items": [
+      {
+        "q": "Co dzieje się z moim zdjęciem?",
+        "a": "Domyślnie zdjęcie pozostaje wyłącznie na Twoim urządzeniu. Nie jest trwale zapisywane ani wysyłane do OpenStreetMap. Tylko gdy włączono opcjonalne sprawdzanie zdjęcia i je stukniesz, pomniejszona kopia bez EXIF/GPS trafia na chwilę do OpenAI."
+      },
+      {
+        "q": "Co jeśli połączenie przerwie się podczas zapisu?",
+        "a": "AEDjaeger zapamiętuje otwarte operacje lokalnie i na serwerze. Po przerwaniu pokazuje „Niepewny wynik” i przy ponownej próbie sprawdza stan w OpenStreetMap, aby uniknąć duplikatów."
+      },
+      {
+        "q": "Czy obowiązują limity zapisu w OpenStreetMap?",
+        "a": "Tak. Dla ochrony wspólnej bazy domyślny limit to 20 zapisów na konto na dzień UTC oraz maksymalnie 5 zmian jednego AED w ciągu 24 godzin. Już aktualne daty nie zużywają limitu."
+      },
+      {
+        "q": "Jak bezpiecznie przetestować lub zaprezentować AEDjaeger?",
+        "a": "Otwórz raz <code>https://aedjaeger.de/?testserver</code>. Pojawi się przycisk logowania do serwera testowego OSM – idealny na szkolenia i pokazy bez zmian w prawdziwej mapie. Adres <code>?testserver=aus</code> ponownie go ukryje."
+      },
+      {
+        "q": "Czy AEDjaeger jest open source?",
+        "a": "Tak! Cały kod źródłowy jest publicznie dostępny na GitHubie na licencji MIT – tak samo jak OpenFireMap."
+      }
+    ]
+  }
+}

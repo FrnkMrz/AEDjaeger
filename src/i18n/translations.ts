@@ -25,6 +25,7 @@ export const translations = {
     infoHowTitle: "So funktioniert es",
     infoHowBody:
       "Foto machen, nahe Einträge prüfen und vorhandenen AED bestätigen oder neuen eintragen. Gespeichert wird nur nach deiner Bestätigung.",
+    infoHelpLink: "Ausführliche Anleitung & Hilfe öffnen",
     infoLimitsTitle: "Datenschutz & Speicherung",
     infoLimitsBody:
       "Bestätigte Änderungen werden öffentlich in OpenStreetMap unter deinem Konto gespeichert (am Testserver nur dort). Dein Foto bleibt auf deinem Gerät; nur wenn die Fotoprüfung freigeschaltet ist und du sie antippst, geht es ohne Standort und Metadaten an OpenAI.",
@@ -83,6 +84,7 @@ export const translations = {
     infoHowTitle: "How it works",
     infoHowBody:
       "Take a photo, check nearby entries, and confirm an existing AED or add a new one. Nothing is saved without your confirmation.",
+    infoHelpLink: "Open full guide & help",
     infoLimitsTitle: "Privacy & storage",
     infoLimitsBody:
       "Confirmed changes are saved publicly to OpenStreetMap under your account (or on the OSM test server only). Your photo stays on your device; only if photo check is enabled and you tap it does it go to OpenAI, without location or metadata.",
@@ -138,6 +140,7 @@ export const translations = {
     infoHowTitle: "Jak to działa",
     infoHowBody:
       "Zrób zdjęcie, sprawdź pobliskie wpisy i potwierdź istniejący AED lub dodaj nowy. Zapisywane jest tylko to, co potwierdzisz.",
+    infoHelpLink: "Otwórz pełną instrukcję i pomoc",
     infoLimitsTitle: "Prywatność i zapis",
     infoLimitsBody:
       "Potwierdzone zmiany są zapisywane publicznie w OpenStreetMap na Twoim koncie (na serwerze testowym OSM tylko tam). Zdjęcie zostaje na Twoim urządzeniu; tylko gdy sprawdzanie zdjęć jest włączone i je stukniesz, trafia do OpenAI bez lokalizacji i metadanych.",
@@ -193,6 +196,7 @@ export const translations = {
     infoHowTitle: "使い方",
     infoHowBody:
       "撮影して近くの登録を確認し、既存のAEDを確認するか新しく追加します。明示的に確認した内容だけが保存されます。",
+    infoHelpLink: "詳しい使い方・ヘルプを開く",
     infoLimitsTitle: "プライバシーと保存",
     infoLimitsBody:
       "確認した変更はあなたのアカウントでOpenStreetMapに公開保存されます（OSMテストサーバーではそこにのみ保存）。写真は端末に残ります。写真チェックが有効でタップした場合のみ、位置情報とメタデータなしでOpenAIに送られます。",
@@ -248,6 +252,7 @@ export const translations = {
     infoHowTitle: "Comment ça marche",
     infoHowBody:
       "Prenez une photo, vérifiez les fiches proches et confirmez un DAE existant ou ajoutez-en un nouveau. Rien n’est enregistré sans votre confirmation.",
+    infoHelpLink: "Ouvrir le guide complet et l’aide",
     infoLimitsTitle: "Confidentialité et enregistrement",
     infoLimitsBody:
       "Les changements confirmés sont enregistrés publiquement dans OpenStreetMap sous votre compte (ou uniquement sur le serveur de test OSM). Votre photo reste sur votre appareil ; elle n’est envoyée à OpenAI, sans position ni métadonnées, que si la vérification de photo est activée et que vous la lancez.",
@@ -303,6 +308,7 @@ export const translations = {
     infoHowTitle: "Cómo funciona",
     infoHowBody:
       "Haz una foto, comprueba las fichas cercanas y confirma un DEA existente o añade uno nuevo. Solo se guarda lo que confirmes.",
+    infoHelpLink: "Abrir guía completa y ayuda",
     infoLimitsTitle: "Privacidad y guardado",
     infoLimitsBody:
       "Los cambios confirmados se guardan públicamente en OpenStreetMap con tu cuenta (o solo en el servidor de pruebas de OSM). Tu foto se queda en tu dispositivo; solo si la comprobación de fotos está activada y la pulsas, va a OpenAI sin ubicación ni metadatos.",

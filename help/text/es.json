@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "title": "Ayuda y guía · AEDjaeger",
+    "description": "Guía de AEDjaeger: fotografía desfibriladores (DEA) en el lugar, comprueba OpenStreetMap, confirma fichas existentes o añade nuevas."
+  },
+  "ui": {
+    "skip": "Ir al contenido",
+    "docsBadge": "Ayuda",
+    "langLabel": "Elegir idioma",
+    "openApp": "Abrir app",
+    "tocLabel": "Índice",
+    "versionLabel": "Versión",
+    "footerNav": "Navegación del pie",
+    "imprint": "Aviso legal",
+    "privacy": "Privacidad"
+  },
+  "hero": {
+    "eyebrow": "Documentación · Versión 26.12",
+    "title": "Comprueba y registra DEA en segundos",
+    "lead": "AEDjaeger es una aplicación web gratuita y sin anuncios para OpenStreetMap. Basta una foto en el lugar: la app busca fichas cercanas, confirma equipos existentes o te guía para añadir uno nuevo.",
+    "ctaApp": "Abrir AEDjaeger",
+    "ctaGuide": "Ver guía rápida",
+    "shotAlt": "Pantalla de inicio de AEDjaeger en el móvil con los botones Fotografiar DEA y Elegir una foto",
+    "shotCaption": "Pantalla de inicio: empieza al instante, basta una foto."
+  },
+  "toc": [
+    { "id": "start", "title": "1. Primeros pasos", "desc": "Instalar como PWA y flujo" },
+    { "id": "konto", "title": "2. Acceso OSM", "desc": "Cuenta, sesión 90 días y seguridad" },
+    { "id": "erfassen", "title": "3. Comprobar y añadir", "desc": "Distancias, confirmación y guardado" },
+    { "id": "details", "title": "4. Detalles del DEA", "desc": "Todas las etiquetas OSM admitidas" },
+    { "id": "faq", "title": "5. Preguntas frecuentes", "desc": "Privacidad, límites y servidor de pruebas" }
+  ],
+  "stepsTitle": "Cómo funciona AEDjaeger",
+  "stepsIntro": "Pensada para usar en la calle – sin mapas recargados ni formularios largos.",
+  "steps": [
+    {
+      "title": "Haz una foto",
+      "body": "Fotografía el desfibrilador o su vitrina en el lugar (o elige una foto reciente de la galería). La foto permanece en tu dispositivo."
+    },
+    {
+      "title": "Comprueba la zona",
+      "body": "AEDjaeger usa el GPS de la foto o la ubicación del móvil para consultar datos frescos de OpenStreetMap alrededor."
+    },
+    {
+      "title": "Confirma y guarda",
+      "body": "En coincidencias claras basta un toque para guardar la fecha de comprobación, con registro en vivo y sonido de confirmación."
+    }
+  ],
+  "start": {
+    "title": "1. Primeros pasos e instalación",
+    "intro": "AEDjaeger funciona directamente en el navegador móvil en aedjaeger.de y se puede instalar en la pantalla de inicio como una app.",
+    "installTitle": "Instalar en el móvil (PWA)",
+    "installItems": [
+      "<strong>iPhone / iPad (Safari):</strong> Abre <code>https://aedjaeger.de</code> → Compartir → <strong>Añadir a pantalla de inicio</strong>.",
+      "<strong>Android (Chrome):</strong> Abre <code>https://aedjaeger.de</code> → menú (⋮) → <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.",
+      "<strong>Ventaja:</strong> Se abre a pantalla completa con el icono verde de AEDjaeger y avisa automáticamente de nuevas versiones."
+    ],
+    "workflowTitle": "¿Por qué la app no empieza con un mapa?",
+    "workflowBody": "En la calle importa la rapidez: ya estás frente al DEA. Por eso AEDjaeger empieza con la cámara y muestra el mapa solo cuando hay que comparar resultados o situar un punto nuevo.",
+    "emergencyNote": "Importante: En una emergencia llama siempre primero al 112. Los datos de OpenStreetMap pueden estar incompletos o desactualizados.",
+    "shotAlt": "Búsqueda cercana en AEDjaeger con mapa de resumen y lista numerada",
+    "shotCaption": "Mapa de resumen y lista de DEA cercanos con distancias."
+  },
+  "account": {
+    "title": "2. Cuenta de OpenStreetMap e inicio de sesión",
+    "intro": "Todos los cambios se guardan directamente en el mapa abierto OpenStreetMap (OSM), por lo que necesitas una cuenta gratuita de OSM.",
+    "items": [
+      "<strong>Inicia sesión una vez y sigue conectado 90 días:</strong> Cada uso amplía automáticamente la sesión otros 90 días.",
+      "<strong>Tu contraseña se queda en OSM:</strong> El acceso usa OAuth oficial en <code>openstreetmap.org</code>. AEDjaeger nunca ve tu contraseña.",
+      "<strong>Indicador en la cabecera:</strong> Verde significa conectado (toca para Info y cerrar sesión); rojo abre el acceso.",
+      "<strong>¿Sin cuenta todavía?</strong> En la pantalla de acceso hay un enlace directo para registrarte gratis en OpenStreetMap."
+    ],
+    "securityNote": "AEDjaeger nunca escribe nada en OpenStreetMap sin tu confirmación explícita en la pantalla de vista previa."
+  },
+  "capture": {
+    "title": "3. Comprobar, confirmar y añadir un DEA",
+    "intro": "Unas reglas claras de distancia protegen OpenStreetMap frente a duplicados y asociaciones erróneas.",
+    "distancesTitle": "Ubicación y rangos de distancia",
+    "distancesItems": [
+      "<strong>El GPS de la foto tiene prioridad:</strong> Si la foto incluye GPS, la app lo usa primero. En fotos recién tomadas con la cámara (máx. 5 min) sin GPS, usa automáticamente la ubicación del móvil tras conceder permiso.",
+      "<strong>Hasta 10 m:</strong> Coincidencia directa – confirma con un toque que sigue ahí o completa datos.",
+      "<strong>De 10 a 50 m:</strong> Aviso de proximidad – demasiado lejos para confirmar directamente, pero revísalo antes de añadir un DEA nuevo.",
+      "<strong>Nuevo DEA (máx. 100 m):</strong> Añadir un DEA nuevo en OpenStreetMap real requiere GPS de foto o móvil (máximo 100 m); un punto colocado manualmente en el mapa no basta."
+    ],
+    "confirmTitle": "Confirmación rápida vs. detalles",
+    "confirmBody": "La vía rápida actualiza solo la fecha de comprobación (<code>check_date</code>) y deja intactas las demás etiquetas. Una foto antigua nunca sobrescribe una fecha más reciente en OSM.",
+    "saveTitle": "Ventana de guardado transparente y sonido de éxito",
+    "saveBody": "Al guardar ves cada paso (leer nodo, crear conjunto de cambios, subir, cerrar) junto con los números de OSM. Al confirmarse el guardado suena un breve sonido (desactivable en Info).",
+    "shotAlt": "Pantalla de confirmación de un DEA existente con fecha de comprobación y botón Guardar en OpenStreetMap",
+    "shotCaption": "Confirmación de un DEA existente: basta un toque."
+  },
+  "details": {
+    "title": "4. Detalles del DEA y etiquetas OSM",
+    "intro": "Tanto en DEA nuevos como existentes puedes añadir datos útiles de forma voluntaria (o corregir valores existentes si las correcciones están activas).",
+    "body": "Todos los campos son opcionales: «No lo sé» está preseleccionado en todo y no escribe ninguna etiqueta. Las demás etiquetas existentes se mantienen; AEDjaeger nunca borra nada.",
+    "colField": "Campo en la app",
+    "colTag": "Etiqueta OSM",
+    "colExample": "Ejemplo / nota",
+    "rows": [
+      {
+        "field": "Ubicación exacta",
+        "tag": "defibrillator:location",
+        "example": "Entrada, vestíbulo, pared exterior izquierda"
+      },
+      { "field": "¿Quién puede usarlo?", "tag": "access", "example": "yes (todos), customers (clientes), private" },
+      { "field": "Horario de acceso", "tag": "opening_hours", "example": "24/7 o p. ej. Mo-Fr 08:00-18:00" },
+      { "field": "¿Interior o exterior?", "tag": "indoor", "example": "yes (interior) o no (exterior)" },
+      { "field": "Planta / nivel", "tag": "level", "example": "Solo interior: 0 = planta baja, -1 = sótano" },
+      { "field": "Operador", "tag": "operator", "example": "Ayuntamiento, bomberos, asociación, empresa" },
+      { "field": "Teléfono", "tag": "phone", "example": "Número de mantenimiento/contacto (no 112)" },
+      { "field": "Nota", "tag": "description", "example": "Indicación útil para localizar el equipo" },
+      { "field": "Número del equipo", "tag": "ref", "example": "Referencia visible en la vitrina" }
+    ],
+    "safetyNote": "Por seguridad y privacidad, AEDjaeger nunca recoge códigos de acceso (defibrillator:code) ni sube fotos a OpenStreetMap.",
+    "shotAlt": "Formulario de detalles en AEDjaeger con ubicación, acceso, horario e interior/exterior",
+    "shotCaption": "Formulario de detalles: botones grandes con «No lo sé» por defecto."
+  },
+  "gallery": {
+    "title": "Recorrido en capturas",
+    "intro": "Así se ve todo el proceso en el móvil, desde la foto hasta el guardado confirmado.",
+    "items": [
+      {
+        "img": "01-start",
+        "title": "Inicio",
+        "caption": "Directo a la cámara.",
+        "alt": "Pantalla de inicio de AEDjaeger"
+      },
+      { "img": "02-search", "title": "Búsqueda", "caption": "Mapa y lista numerada.", "alt": "Búsqueda en AEDjaeger" },
+      {
+        "img": "03-confirm",
+        "title": "Confirmar",
+        "caption": "Revisar fecha y guardar.",
+        "alt": "Confirmación en AEDjaeger"
+      },
+      {
+        "img": "04-details",
+        "title": "Detalles",
+        "caption": "Añadir datos opcionales.",
+        "alt": "Formulario de detalles en AEDjaeger"
+      },
+      {
+        "img": "05-saved",
+        "title": "Guardado",
+        "caption": "Registro, IDs de OSM y sonido.",
+        "alt": "Ventana de guardado en AEDjaeger"
+      }
+    ]
+  },
+  "faq": {
+    "title": "5. Preguntas frecuentes (FAQ)",
+    "intro": "Respuestas a las dudas más habituales sobre privacidad, límites y pruebas.",
+    "items": [
+      {
+        "q": "¿Qué ocurre con mi foto?",
+        "a": "Por defecto tu foto se queda únicamente en tu dispositivo. No se guarda de forma permanente ni se sube a OpenStreetMap. Solo si está activa la comprobación opcional de fotos y la pulsas, se envía brevemente una copia reducida sin EXIF/GPS a OpenAI."
+      },
+      {
+        "q": "¿Qué pasa si se corta la conexión al guardar?",
+        "a": "AEDjaeger guarda las operaciones pendientes en el navegador y en el servidor. Si se pierde la red, muestra «Resultado incierto» y comprueba primero el estado real en OpenStreetMap para evitar duplicados."
+      },
+      {
+        "q": "¿Existen límites al guardar en OpenStreetMap?",
+        "a": "Sí. Para proteger la base de datos común, los límites por defecto son 20 guardados por cuenta y día UTC y un máximo de 5 cambios por DEA cada 24 horas. Las fechas ya actualizadas no consumen límite."
+      },
+      {
+        "q": "¿Cómo puedo probar o enseñar AEDjaeger sin modificar el mapa real?",
+        "a": "Abre una vez <code>https://aedjaeger.de/?testserver</code> para mostrar el botón del servidor de pruebas oficial de OSM, ideal para formaciones y demos. Con <code>?testserver=aus</code> se oculta de nuevo."
+      },
+      {
+        "q": "¿AEDjaeger es de código abierto?",
+        "a": "¡Sí! Todo el código fuente es público en GitHub bajo licencia MIT, igual que OpenFireMap."
+      }
+    ]
+  }
+}
