@@ -4,6 +4,10 @@ Alle relevanten Änderungen an AEDjaeger werden hier nachvollziehbar festgehalte
 
 ## [Unreleased]
 
+### Fixed
+
+- Die angegebene Node.js-Mindestversion berücksichtigt die Anforderungen des Wrangler-Updates: Node.js 22 wird ab Version 22.19.0 unterstützt.
+
 ## [26.12.1] - 2026-12-25
 
 ### Added
