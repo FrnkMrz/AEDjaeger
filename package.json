@@ -29,7 +29,7 @@
     "@biomejs/biome": "2.6.11",
     "@playwright/test": "1.66.0",
     "typescript": "^7.0.2",
-    "vite": "^8.4.4",
+    "vite": "^8.4.5",
     "vitest": "^5.1.2",
     "wrangler": "^4.174.0"
   },
